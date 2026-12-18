@@ -115,10 +115,30 @@ class ChatStore:
         resolved = self.resolve_chat_id(chat_id)
         return load_json_object(self.chat_root(resolved) / "chat.json")
 
-    def list_chats(self, *, find: str | None = None) -> list[dict[str, object]]:
+    def list_chats(
+        self, *, find: str | None = None, sort: str = "updated"
+    ) -> list[dict[str, object]]:
         rows = [load_json_object(path) for path in self.chats_root.glob("*/chat.json")]
         if find is None:
-            return sorted(rows, key=lambda row: str(row.get("updated_at") or ""), reverse=True)
+            if sort == "created":
+                return sorted(
+                    rows,
+                    key=lambda row: str(row.get("created_at") or ""),
+                    reverse=True,
+                )
+            if sort == "title":
+                return sorted(
+                    rows,
+                    key=lambda row: str(row.get("title") or "").casefold(),
+                    reverse=True,
+                )
+            if sort == "updated":
+                return sorted(
+                    rows,
+                    key=lambda row: str(row.get("updated_at") or ""),
+                    reverse=True,
+                )
+            raise ValueError(f"Unsupported chat sort: {sort}")
 
         query = find.casefold()
         title_matches: list[dict[str, object]] = []

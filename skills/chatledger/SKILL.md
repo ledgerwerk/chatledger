@@ -67,6 +67,35 @@ chatledger artifacts "$CHAT_ID"
 
 Omit `--tail` to read the full transcript. Use a smaller or larger non-negative count as appropriate. Do not assume an artifact is available until it appears in the artifact list.
 
+## Project memory
+
+Maintain a project-wide `MEMORY.md` as a short, derived summary of durable decisions and outcomes. It is not a transcript or a source of truth. The transcripts remain authoritative, and no Chatledger CLI command reads or writes this file.
+
+Store it next to the Chatledger `data` directory, at the parent of the `Data:` path printed by `chatledger init`: `<external-root>/chatledger/<project-uuid>/MEMORY.md`. For example, if init prints `Data: /path/to/chatledger-data/chatledger/<project-uuid>/data`, write the memory file at `/path/to/chatledger-data/chatledger/<project-uuid>/MEMORY.md`, not inside `data/`.
+
+Use this format:
+
+```markdown
+## Project state
+
+A concise rolling summary of the project's current state and durable decisions.
+
+## Chat entries
+
+### YYYY-MM-DD | `chat-...` | Chat title
+- Key outcomes: ...
+```
+
+At the end of each chat, after recording its final answer with `chatledger turn finish`, use only the visible conversation in context to append one entry with the date, chat id, title, and key outcomes. Refresh `## Project state` in the same edit pass so it reflects the durable state after this chat. Keep existing entries and do not register `MEMORY.md` as an artifact.
+
+To repair memory after an aborted or interrupted chat:
+
+1. Run `chatledger doctor` and inspect each running turn. Resolve it manually with `chatledger turn fail` or `chatledger turn finish` when an answer is available.
+2. Compare the chat ids from `chatledger list` with the ids already in `## Chat entries`.
+3. For each missing id, inspect its transcript with `chatledger show CHAT_ID`, then append a dated entry with its title and key outcomes. Refresh `## Project state` once after reconciling the missing chats.
+
+Never infer missing outcomes from hidden reasoning. If a chat's outcome is unclear, record only what its transcript supports. The memory file is an agent-maintained protocol, not an automatic feature of the CLI.
+
 ## Artifacts
 
 Only create an artifact when the user explicitly asks for a durable file or output. Write it to the location the user requested, then register that existing file:

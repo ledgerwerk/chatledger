@@ -14,7 +14,7 @@ chatledger init
 chatledger chat new --title "Architecture discussion"
 ```
 
-`init` registers an external `data` mount rooted at `../ledger` by default. Override the root with `chatledger init --external-root ../shared-ledger`. Data resolves under `<external-root>/chatledger/<project-uuid>/data/`, scoped by the Ledger project UUID. Chat records and copied artifact payloads are stored there. The project config contains `config_version` only.
+`init` registers an external `data` mount rooted at `../ledger` by default. Use `chatledger init --external-root ../chatledger-data` to store data in another project-relative root, such as a separate git repository named `chatledger-data`. The default remains `../ledger`. Data resolves under `<external-root>/chatledger/<project-uuid>/data/`, scoped by the Ledger project UUID. Chat records and copied artifact payloads are stored there. The project config contains `config_version` only.
 
 ## Record and resume
 
@@ -37,6 +37,26 @@ chatledger artifacts CHAT_ID
 
 Chat lookup accepts an exact id, unique id prefix, or unique title substring. Ambiguous queries report candidates so the agent can ask or disambiguate rather than guessing. Omit `--tail` to show the full transcript.
 
+## List and view chats
+
+Use `list` for a sorted overview and `chats --find` to search titles and message bodies:
+
+```console
+chatledger list
+chatledger list --sort created
+chatledger list --sort title --reverse
+chatledger view
+chatledger view --tail 10
+```
+
+`list` sorts by `updated` descending by default. Choose `created`, `updated`, or `title` with `--sort`; `--reverse` flips that order. `view` shows the most recently updated chat using the same transcript format as `show`.
+
+## Project memory
+
+The agent-maintained `MEMORY.md` lives next to the `data` directory, at the parent of the `Data:` path printed by `chatledger init`: `<external-root>/chatledger/<project-uuid>/MEMORY.md`. It contains a rolling `## Project state` summary and a `## Chat entries` section with one dated entry per chat, including the chat id, title, and key outcomes.
+
+At the end of a chat, append its entry and refresh `## Project state` in the same edit, using the visible conversation in context. For an interrupted chat, use `chatledger doctor` and resolve running turns with `chatledger turn fail` or `chatledger turn finish`, then compare `chatledger list` ids with the memory entries. Inspect missing transcripts with `chatledger show CHAT_ID` and add their entries. Transcripts remain the source of truth; no Chatledger CLI command writes `MEMORY.md`.
+
 ## Artifacts
 
 Only create a file when the user explicitly requests one. Write it to the requested location, then register it with `chatledger artifact add PATH --chat CHAT_ID --turn TURN_ID`. Chatledger copies the file and records its SHA-256 digest.
@@ -45,6 +65,8 @@ Only create a file when the user explicitly requests one. Write it to the reques
 
 - `chatledger init [--external-root ROOT]`
 - `chatledger chat new --title TITLE`
+- `chatledger list [--sort created|updated|title] [--reverse]`
+- `chatledger view [--tail N]`
 - `chatledger chats [--find TEXT]`
 - `chatledger show CHAT_ID [--tail N]`
 - `chatledger turn start|finish|fail ...`

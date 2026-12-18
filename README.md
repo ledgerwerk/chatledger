@@ -25,9 +25,12 @@ chatledger init
 This registers a `data` mount with `storage = "external"` and root `../ledger`. To use another project-relative mount root:
 
 ```bash
-chatledger init --external-root ../shared-ledger
+chatledger init --external-root ../chatledger-data
 ```
 
+
+
+Use a separate git repository named `chatledger-data` as this external root when you want chat data versioned independently. The default remains `../ledger`.
 The resolved layout is:
 
 ```text
@@ -65,6 +68,26 @@ chatledger artifacts CHAT_ID
 `chats --find` casefolds and substring-matches both titles and message bodies. Title matches are listed first, then body-only matches; each group is sorted by most recently updated.
 
 A chat can be resolved by exact id, unique id prefix, or unique title substring. Ambiguous queries report candidate ids and titles. Review candidates rather than guessing. Omit `--tail` to show the full transcript.
+
+## List and view chats
+
+Use `list` for a sorted overview and `chats --find` to search titles and message bodies:
+
+```bash
+chatledger list
+chatledger list --sort created
+chatledger list --sort title --reverse
+chatledger view
+chatledger view --tail 10
+```
+
+`list` sorts by `updated` descending by default. Choose `created`, `updated`, or `title` with `--sort`; `--reverse` flips that order. `view` shows the most recently updated chat using the same transcript format as `show`.
+
+## Project memory
+
+The agent-maintained `MEMORY.md` lives next to the `data` directory, at the parent of the `Data:` path printed by `chatledger init`: `<external-root>/chatledger/<project-uuid>/MEMORY.md`. It contains a rolling `## Project state` summary and a `## Chat entries` section with one dated entry per chat, including the chat id, title, and key outcomes.
+
+At the end of a chat, append its entry and refresh `## Project state` in the same edit, using the visible conversation in context. For an interrupted chat, use `chatledger doctor` and resolve running turns with `chatledger turn fail` or `chatledger turn finish`, then compare `chatledger list` ids with the memory entries. Inspect missing transcripts with `chatledger show CHAT_ID` and add their entries. Transcripts remain the source of truth; no Chatledger CLI command writes `MEMORY.md`.
 
 ## Record a turn
 

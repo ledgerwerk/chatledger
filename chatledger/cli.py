@@ -28,6 +28,10 @@ def build_parser() -> argparse.ArgumentParser:
     chat_new = chat_sub.add_parser("new", help="Create a titled chat.")
     chat_new.add_argument("--title", required=True)
 
+    chat_list = sub.add_parser("list", help="List chats, sorted by a selected field.")
+    chat_list.add_argument("--sort", choices=("created", "updated", "title"), default="updated")
+    chat_list.add_argument("--reverse", action="store_true")
+
     chats = sub.add_parser("chats", help="List chats, searching titles and message bodies.")
     chats.add_argument("--find")
 
@@ -37,6 +41,9 @@ def build_parser() -> argparse.ArgumentParser:
     show = sub.add_parser("show", help="Show a transcript.")
     show.add_argument("chat_id")
     show.add_argument("--tail", type=int)
+
+    view = sub.add_parser("view", help="Show the most recently updated chat.")
+    view.add_argument("--tail", type=int)
 
     artifacts = sub.add_parser("artifacts", help="List chat artifacts.")
     artifacts.add_argument("chat_id")
@@ -86,10 +93,14 @@ def main(argv: list[str] | None = None) -> int:
             chat = store.create_chat(title=args.title)
             print(chat["id"])
             return 0
+        if args.command == "list":
+            return _cmd_list(store, args.sort, args.reverse)
         if args.command == "chats":
             return _cmd_chats(store, args.find)
         if args.command == "doctor":
             return _cmd_doctor(store)
+        if args.command == "view":
+            return _cmd_view(store, args.tail)
         if args.command == "show":
             return _cmd_show(store, args.chat_id, args.tail)
         if args.command == "artifacts":
@@ -117,6 +128,23 @@ def _cmd_init(args: argparse.Namespace) -> int:
     print(f"Initialized Chatledger at {cfg.project_root}")
     print(f"Data: {cfg.data_root}")
     return 0
+
+
+def _cmd_list(store: ChatStore, sort: str, reverse: bool) -> int:
+    chats = store.list_chats(sort=sort)
+    if reverse:
+        chats.reverse()
+    for chat in chats:
+        print(f"{chat['id']}  {chat.get('updated_at', '')}  {chat.get('title', '')}")
+    return 0
+
+
+
+def _cmd_view(store: ChatStore, tail: int | None) -> int:
+    chats = store.list_chats()
+    if not chats:
+        raise ValueError("No chats available to view")
+    return _cmd_show(store, str(chats[0]["id"]), tail)
 
 
 def _cmd_chats(store: ChatStore, find: str | None) -> int:
