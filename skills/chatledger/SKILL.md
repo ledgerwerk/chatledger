@@ -1,6 +1,6 @@
 ---
 name: chatledger
-description: Use Chatledger as the durable record for user-visible conversations and requested artifacts: start chats, record turns, resume by topic, and register artifacts with the chatledger CLI.
+description: "Use Chatledger as the durable record for user-visible conversations and requested artifacts: start chats, record turns, resume by topic, and register artifacts with the chatledger CLI."
 ---
 # Chatledger skill
 
