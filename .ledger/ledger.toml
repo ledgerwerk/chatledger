@@ -33,3 +33,7 @@ storage = "cache"
 [ledgers.planledger.mounts.data]
 storage = "external"
 root = "../ledger"
+
+[ledgers.chatledger.mounts.data]
+storage = "external"
+root = "../ledger"

@@ -1,3 +1,7 @@
+---
+name: chatledger
+description: Use Chatledger as the durable record for user-visible conversations and requested artifacts: start chats, record turns, resume by topic, and register artifacts with the chatledger CLI.
+---
 # Chatledger skill
 
 Use Chatledger as the durable record for user-visible conversations and requested artifacts. The ambient agent is the model and produces every response. Chatledger does not execute prompts or call a model. Do not record hidden reasoning or private chain-of-thought.
