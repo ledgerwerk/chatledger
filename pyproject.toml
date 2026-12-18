@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=69", "wheel", "setuptools_scm[toml]>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chatledger"
+dynamic = ["version"]
+description = "Local-first durable chat ledger backed by ledgercore."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "holgern"}]
+keywords = ["llm", "chat", "ledger", "cli", "ledgercore"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = [
+  "ledgercore",
+  'tomli; python_version < "3.11"',
+]
+
+[project.optional-dependencies]
+dev = [
+  "build",
+  "pytest",
+  "ruff",
+  "mypy",
+  "types-PyYAML",
+]
+
+[project.scripts]
+chatledger = "chatledger.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["chatledger*"]
+
+[tool.setuptools.package-data]
+chatledger = ["py.typed"]
+
+[tool.setuptools_scm]
+write_to = "chatledger/_version.py"
+fallback_version = "0.0.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.mypy]
+python_version = "3.10"
+strict = true

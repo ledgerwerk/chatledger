@@ -221,3 +221,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+chatledger/_version.py
+context_chatledger*.*
