@@ -61,6 +61,9 @@ chatledger show CHAT_ID --tail 20
 chatledger artifacts CHAT_ID
 ```
 
+
+`chats --find` casefolds and substring-matches both titles and message bodies. Title matches are listed first, then body-only matches; each group is sorted by most recently updated.
+
 A chat can be resolved by exact id, unique id prefix, or unique title substring. Ambiguous queries report candidate ids and titles. Review candidates rather than guessing. Omit `--tail` to show the full transcript.
 
 ## Record a turn
@@ -85,6 +88,9 @@ printf '%s' "$ANSWER" | chatledger turn finish "$TURN_ID" \
 chatledger turn fail "$TURN_ID" "brief user-safe reason" --json
 ```
 
+
+`turn.json` is the turn commit record, written after the question message. A crash can leave a turn with status `running`. Run `chatledger doctor` to list every running turn with its chat id, question excerpt, and age derived from `created_at`. Doctor does not apply an age threshold or repair turns automatically. Inspect each turn, then use `chatledger turn fail "$TURN_ID" "reason"` or `chatledger turn finish "$TURN_ID"` to resolve it.
+
 ## Artifacts and export
 
 Only create artifacts on explicit user request. Write the file where the user requested, then register it:
@@ -101,6 +107,9 @@ Export a transcript when requested:
 ```bash
 chatledger export "$CHAT_ID" --output ./transcript.md
 ```
+
+
+Markdown export labels running and failed turns, includes each turn's `created_at` and `finished_at`, and includes model provenance for assistant answers. Failed-turn exports include the stored error. This output format change has no compatibility mode.
 
 See `skills/chatledger/SKILL.md` for the agent workflow. Use `chatledger --help` for the full command list.
 

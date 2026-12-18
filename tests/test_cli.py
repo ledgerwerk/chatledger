@@ -30,6 +30,7 @@ def test_skill_facing_cli_workflow(tmp_path: Path, monkeypatch, capsys) -> None:
 
     assert main(["show", chat_id, "--tail", "1"]) == 0
     transcript = capsys.readouterr().out
+    assert "## ASSISTANT · ambient/model" in transcript
     assert "An answer" in transcript
     assert "A question" not in transcript
 
@@ -56,3 +57,47 @@ def test_turn_fail_leaves_question_in_transcript(tmp_path: Path, monkeypatch, ca
     assert capsys.readouterr().out.strip() == turn_id
     assert main(["show", chat_id]) == 0
     assert "Keep this question" in capsys.readouterr().out
+
+
+def test_show_labels_running_and_failed_turns(tmp_path: Path, monkeypatch, capsys) -> None:
+    monkeypatch.chdir(tmp_path)
+    assert main(["init"]) == 0
+    capsys.readouterr()
+    assert main(["chat", "new", "--title", "Turn statuses"]) == 0
+    chat_id = capsys.readouterr().out.strip()
+
+    assert main(["turn", "start", "--chat", chat_id, "--question", "Running question"]) == 0
+    running_turn_id = capsys.readouterr().out.strip()
+    assert main(["show", chat_id]) == 0
+    assert "## YOU (running)\n" in capsys.readouterr().out
+
+    assert main(["turn", "fail", running_turn_id, "agent stopped"]) == 0
+    capsys.readouterr()
+    assert main(["turn", "start", "--chat", chat_id, "--question", "Another question"]) == 0
+    capsys.readouterr()
+
+    assert main(["show", chat_id]) == 0
+    transcript = capsys.readouterr().out
+    assert "## YOU (failed: agent stopped)\n" in transcript
+    assert "## YOU (running)\n" in transcript
+
+
+
+def test_doctor_lists_running_turns_without_repair(tmp_path: Path, monkeypatch, capsys) -> None:
+    monkeypatch.chdir(tmp_path)
+    assert main(["init"]) == 0
+    capsys.readouterr()
+    assert main(["chat", "new", "--title", "Doctor recovery"]) == 0
+    chat_id = capsys.readouterr().out.strip()
+    assert main(["turn", "start", "--chat", chat_id, "--question", "A stale question"]) == 0
+    turn_id = capsys.readouterr().out.strip()
+
+    assert main(["doctor"]) == 0
+    output = capsys.readouterr().out
+    assert turn_id in output
+    assert f"chat_id={chat_id}" in output
+    assert "age=" in output
+    assert "question='A stale question'" in output
+
+    assert main(["show", chat_id]) == 0
+    assert "## YOU (running)" in capsys.readouterr().out

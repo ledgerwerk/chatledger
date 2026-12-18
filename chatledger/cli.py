@@ -28,9 +28,12 @@ def build_parser() -> argparse.ArgumentParser:
     chat_new = chat_sub.add_parser("new", help="Create a titled chat.")
     chat_new.add_argument("--title", required=True)
 
-    chats = sub.add_parser("chats", help="List chats, optionally searching titles.")
+    chats = sub.add_parser("chats", help="List chats, searching titles and message bodies.")
     chats.add_argument("--find")
 
+
+
+    sub.add_parser("doctor", help="List turns left running for manual recovery.")
     show = sub.add_parser("show", help="Show a transcript.")
     show.add_argument("chat_id")
     show.add_argument("--tail", type=int)
@@ -85,6 +88,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "chats":
             return _cmd_chats(store, args.find)
+        if args.command == "doctor":
+            return _cmd_doctor(store)
         if args.command == "show":
             return _cmd_show(store, args.chat_id, args.tail)
         if args.command == "artifacts":
@@ -120,6 +125,20 @@ def _cmd_chats(store: ChatStore, find: str | None) -> int:
     return 0
 
 
+
+def _cmd_doctor(store: ChatStore) -> int:
+    turns = store.list_running_turns()
+    if not turns:
+        print("No running turns.")
+        return 0
+    for turn in turns:
+        print(
+            f"{turn['id']}  chat_id={turn['chat']}  age={turn['age_seconds']}s  "
+            f"question={turn['question']!r}"
+        )
+    return 0
+
+
 def _cmd_show(store: ChatStore, chat_id: str, tail: int | None) -> int:
     resolved = store.resolve_chat_id(chat_id)
     chat = store.get_chat(resolved)
@@ -132,9 +151,17 @@ def _cmd_show(store: ChatStore, chat_id: str, tail: int | None) -> int:
     print(f"# {chat.get('title') or resolved}\n")
     for message in messages:
         label = "YOU" if message.role == "user" else "ASSISTANT"
-        model = turns.get(message.turn_id, {}).get("model")
+        turn = turns.get(message.turn_id, {})
+        status = turn.get("status")
+        if status == "running":
+            status_label = " (running)"
+        elif status == "failed":
+            status_label = f" (failed: {turn.get('error') or 'failed'})"
+        else:
+            status_label = ""
+        model = turn.get("model")
         suffix = f" · {model}" if message.role == "assistant" and model else ""
-        print(f"## {label}{suffix}\n")
+        print(f"## {label}{status_label}{suffix}\n")
         print(message.body)
         print()
     return 0

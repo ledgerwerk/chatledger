@@ -117,10 +117,29 @@ class ChatStore:
 
     def list_chats(self, *, find: str | None = None) -> list[dict[str, object]]:
         rows = [load_json_object(path) for path in self.chats_root.glob("*/chat.json")]
-        if find is not None:
-            query = find.casefold()
-            rows = [row for row in rows if query in str(row.get("title", "")).casefold()]
-        return sorted(rows, key=lambda row: str(row.get("updated_at") or ""), reverse=True)
+        if find is None:
+            return sorted(rows, key=lambda row: str(row.get("updated_at") or ""), reverse=True)
+
+        query = find.casefold()
+        title_matches: list[dict[str, object]] = []
+        body_matches: list[dict[str, object]] = []
+        for row in rows:
+            if query in str(row.get("title", "")).casefold():
+                title_matches.append(row)
+            elif any(
+                query in message.body.casefold()
+                for message in self.get_messages(str(row["id"]))
+            ):
+                body_matches.append(row)
+        return sorted(
+            title_matches,
+            key=lambda row: str(row.get("updated_at") or ""),
+            reverse=True,
+        ) + sorted(
+            body_matches,
+            key=lambda row: str(row.get("updated_at") or ""),
+            reverse=True,
+        )
 
     def start_turn(self, chat_id: str, question: str) -> dict[str, object]:
         resolved = self.resolve_chat_id(chat_id)
@@ -220,6 +239,36 @@ class ChatStore:
             rows, key=lambda row: (str(row.get("created_at") or ""), str(row.get("id") or ""))
         )
 
+
+    def list_running_turns(self) -> list[dict[str, object]]:
+        now = datetime.now(timezone.utc)
+        rows: list[dict[str, object]] = []
+        for chat_file in self.chats_root.glob("*/chat.json"):
+            chat = load_json_object(chat_file)
+            chat_id = str(chat["id"])
+            questions = {
+                message.turn_id: " ".join(message.body.split())
+                for message in self.get_messages(chat_id)
+                if message.role == "user"
+            }
+            for turn in self.get_turns(chat_id):
+                if turn.get("status") != "running":
+                    continue
+                created_at = str(turn["created_at"])
+                age_seconds = int((now - datetime.fromisoformat(created_at)).total_seconds())
+                question = questions.get(str(turn["id"]), "")
+                excerpt = question if len(question) <= 80 else question[:77] + "..."
+                rows.append(
+                    {
+                        "id": str(turn["id"]),
+                        "chat": chat_id,
+                        "created_at": created_at,
+                        "age_seconds": age_seconds,
+                        "question": excerpt,
+                    }
+                )
+        return sorted(rows, key=lambda row: (str(row["created_at"]), str(row["id"])))
+
     def add_artifact(
         self,
         source: Path,
@@ -278,9 +327,34 @@ class ChatStore:
         resolved = self.resolve_chat_id(chat_id)
         chat = self.get_chat(resolved)
         lines = [f"# {chat.get('title') or resolved}", "", f"Chat: `{resolved}`", ""]
+        turns = {str(turn["id"]): turn for turn in self.get_turns(resolved)}
+        rendered_turns: set[str] = set()
         for message in self.get_messages(resolved):
+            turn = turns.get(message.turn_id, {})
             role = "You" if message.role == "user" else "Assistant"
-            lines.extend([f"## {role}", "", message.body, ""])
+            status = turn.get("status")
+            if status == "running":
+                status_label = " (running)"
+            elif status == "failed":
+                status_label = f" (failed: {turn.get('error') or 'failed'})"
+            else:
+                status_label = ""
+            lines.extend([f"## {role}{status_label}", ""])
+            if message.turn_id not in rendered_turns:
+                turn_metadata = [
+                    f"{field}: {turn[field]}"
+                    for field in ("created_at", "finished_at")
+                    if turn.get(field) is not None
+                ]
+                if status == "failed" and turn.get("error"):
+                    turn_metadata.append(f"error: {turn['error']}")
+                if turn_metadata:
+                    lines.extend([*turn_metadata, ""])
+                rendered_turns.add(message.turn_id)
+            model = turn.get("model")
+            if message.role == "assistant" and model:
+                lines.extend([f"model: {model}", ""])
+            lines.extend([message.body, ""])
         artifacts = self.list_artifacts(resolved)
         if artifacts:
             lines.extend(["## Artifacts", ""])
@@ -313,10 +387,16 @@ class ChatStore:
         payload = self.get_chat(chat_id)
         payload["updated_at"] = now_iso()
         if title_from_first_question and payload.get("title") == "New chat":
-            first = next(
-                (message for message in self.get_messages(chat_id) if message.role == "user"), None
-            )
-            if first is not None:
-                compact = " ".join(first.body.split())
-                payload["title"] = compact[:80] + ("…" if len(compact) > 80 else "")
+            turns = self.get_turns(chat_id)
+            if turns:
+                user_message = turns[0].get("user_message")
+                if user_message:
+                    message_path = (
+                        self.chat_root(chat_id)
+                        / "messages"
+                        / f"{user_message}.md"
+                    )
+                    _, body = read_front_matter_document(message_path)
+                    compact = " ".join(body.split())
+                    payload["title"] = compact[:80] + ("…" if len(compact) > 80 else "")
         write_json(self.chat_root(chat_id) / "chat.json", payload)
