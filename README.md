@@ -28,8 +28,6 @@ This registers a `data` mount with `storage = "external"` and root `../ledger`. 
 chatledger init --external-root ../chatledger-data
 ```
 
-
-
 Use a separate git repository named `chatledger-data` as this external root when you want chat data versioned independently. The default remains `../ledger`.
 The resolved layout is:
 
@@ -63,7 +61,6 @@ chatledger chats --find "blind spot"
 chatledger show CHAT_ID --tail 20
 chatledger artifacts CHAT_ID
 ```
-
 
 `chats --find` casefolds and substring-matches both titles and message bodies. Title matches are listed first, then body-only matches; each group is sorted by most recently updated.
 
@@ -111,8 +108,17 @@ printf '%s' "$ANSWER" | chatledger turn finish "$TURN_ID" \
 chatledger turn fail "$TURN_ID" "brief user-safe reason" --json
 ```
 
-
 `turn.json` is the turn commit record, written after the question message. A crash can leave a turn with status `running`. Run `chatledger doctor` to list every running turn with its chat id, question excerpt, and age derived from `created_at`. Doctor does not apply an age threshold or repair turns automatically. Inspect each turn, then use `chatledger turn fail "$TURN_ID" "reason"` or `chatledger turn finish "$TURN_ID"` to resolve it.
+
+## Storage integrity and recovery
+
+Chatledger serializes mutations with a project-scoped interprocess lock on Linux, macOS, and Windows when the data mount is on a local filesystem. Network and synchronized filesystems are unsupported unless separately tested. The lock does not provide cross-file ACID guarantees.
+
+`chatledger doctor` is read-only. It lists running turns and reports orphaned records, malformed records, and artifact or turn-link disagreements with their locations. It does not delete, repair, or silently relink records. Show, export, and search expose only messages referenced by turn records, including the user question for a running turn. Unreferenced messages remain on disk for manual inspection.
+
+Artifact payloads are copied before `artifact.json` is published. Publishing that metadata is the artifact commit point. A failure before publication can leave an orphan payload directory. A failure after publication but before the turn link is updated leaves a committed artifact and a disagreement for doctor to report. Inspect affected files manually; do not infer that a diagnostic authorizes deletion or repair.
+
+Before upgrading, back up the entire data mount. If an upgrade fails, stop all writers, preserve affected data for inspection, restore the pre-upgrade backup, and only then return to the previous version. Changes made after the backup require separate manual assessment. There is no automatic repair command. Inspect running turns, then use `chatledger turn finish` or `chatledger turn fail` as appropriate.
 
 ## Artifacts and export
 
@@ -130,7 +136,6 @@ Export a transcript when requested:
 ```bash
 chatledger export "$CHAT_ID" --output ./transcript.md
 ```
-
 
 Markdown export labels running and failed turns, includes each turn's `created_at` and `finished_at`, and includes model provenance for assistant answers. Failed-turn exports include the stored error. This output format change has no compatibility mode.
 

@@ -14,12 +14,17 @@ from chatledger.store import ChatStore
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="chatledger", description="Agent-driven durable conversations and artifacts."
+        prog="chatledger",
+        description="Agent-driven durable conversations and artifacts.",
     )
-    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {__version__}"
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    init = sub.add_parser("init", help="Initialize Chatledger in the current Ledger project.")
+    init = sub.add_parser(
+        "init", help="Initialize Chatledger in the current Ledger project."
+    )
     init.add_argument("--name")
     init.add_argument("--external-root", default="../ledger")
 
@@ -29,15 +34,17 @@ def build_parser() -> argparse.ArgumentParser:
     chat_new.add_argument("--title", required=True)
 
     chat_list = sub.add_parser("list", help="List chats, sorted by a selected field.")
-    chat_list.add_argument("--sort", choices=("created", "updated", "title"), default="updated")
+    chat_list.add_argument(
+        "--sort", choices=("created", "updated", "title"), default="updated"
+    )
     chat_list.add_argument("--reverse", action="store_true")
 
-    chats = sub.add_parser("chats", help="List chats, searching titles and message bodies.")
+    chats = sub.add_parser(
+        "chats", help="List chats, searching titles and message bodies."
+    )
     chats.add_argument("--find")
 
-
-
-    sub.add_parser("doctor", help="List turns left running for manual recovery.")
+    sub.add_parser("doctor", help="Inspect running turns and storage integrity.")
     show = sub.add_parser("show", help="Show a transcript.")
     show.add_argument("chat_id")
     show.add_argument("--tail", type=int)
@@ -139,7 +146,6 @@ def _cmd_list(store: ChatStore, sort: str, reverse: bool) -> int:
     return 0
 
 
-
 def _cmd_view(store: ChatStore, tail: int | None) -> int:
     chats = store.list_chats()
     if not chats:
@@ -153,17 +159,27 @@ def _cmd_chats(store: ChatStore, find: str | None) -> int:
     return 0
 
 
-
 def _cmd_doctor(store: ChatStore) -> int:
-    turns = store.list_running_turns()
+    diagnostics = store.integrity_diagnostics()
+    try:
+        turns = store.list_running_turns()
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        turns = []
+        diagnostics.append(f"{store.chats_root}: cannot list running turns: {exc}")
     if not turns:
         print("No running turns.")
-        return 0
-    for turn in turns:
-        print(
-            f"{turn['id']}  chat_id={turn['chat']}  age={turn['age_seconds']}s  "
-            f"question={turn['question']!r}"
-        )
+    else:
+        for turn in turns:
+            print(
+                f"{turn['id']}  chat_id={turn['chat']}  age={turn['age_seconds']}s  "
+                f"question={turn['question']!r}"
+            )
+    if diagnostics:
+        print("Integrity findings:")
+        for diagnostic in diagnostics:
+            print(f"- {diagnostic}")
+    else:
+        print("No integrity issues found.")
     return 0
 
 

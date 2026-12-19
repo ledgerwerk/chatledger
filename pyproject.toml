@@ -24,6 +24,7 @@ classifiers = [
 ]
 dependencies = [
   "ledgercore",
+  "filelock>=3.12",
   'tomli; python_version < "3.11"',
 ]
 

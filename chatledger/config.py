@@ -10,7 +10,11 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.10
     import tomli as tomllib
 
 from ledgercore import atomic_write_text, read_ledger_manifest, write_ledger_manifest
-from ledgercore.manifest import LedgerProjectManifest, LedgerRegistration, MountDefinition
+from ledgercore.manifest import (
+    LedgerProjectManifest,
+    LedgerRegistration,
+    MountDefinition,
+)
 from ledgercore.storage_paths import derive_external_mount_path, derive_tool_config_path
 
 TOOL_NAME = "chatledger"
@@ -59,7 +63,11 @@ def initialize_project(
     ledgers = dict(manifest.ledgers)
     ledgers[TOOL_NAME] = LedgerRegistration(
         name=TOOL_NAME,
-        mounts={"data": MountDefinition(name="data", storage="external", external_root=external_root)},
+        mounts={
+            "data": MountDefinition(
+                name="data", storage="external", external_root=external_root
+            )
+        },
     )
     updated = LedgerProjectManifest(
         schema_version=manifest.schema_version,
@@ -91,7 +99,9 @@ def load_config(project_root: Path | None = None) -> ChatledgerConfig:
         raise ValueError(f"Unsupported Chatledger config in {config_path}")
     manifest = read_ledger_manifest(root / ".ledger" / "ledger.toml")
     if not isinstance(manifest, LedgerProjectManifest):
-        raise TypeError(f"Unsupported Ledger manifest at {root / '.ledger' / 'ledger.toml'}")
+        raise TypeError(
+            f"Unsupported Ledger manifest at {root / '.ledger' / 'ledger.toml'}"
+        )
     registration = manifest.ledgers.get(TOOL_NAME)
     if registration is None or set(registration.mounts) != {"data"}:
         raise ValueError("Chatledger data mount is not registered")

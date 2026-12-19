@@ -12,9 +12,12 @@ def test_init_registers_external_chatledger_mount(tmp_path: Path) -> None:
 
     assert mount.storage == "external"
     assert mount.external_root == "../ledger"
-    assert cfg.data_root == (
-        tmp_path.parent / "ledger" / "chatledger" / manifest.project_uuid / "data"
-    ).resolve()
+    assert (
+        cfg.data_root
+        == (
+            tmp_path.parent / "ledger" / "chatledger" / manifest.project_uuid / "data"
+        ).resolve()
+    )
     assert (cfg.data_root / "chats").is_dir()
     assert (cfg.data_root / "artifacts").is_dir()
     assert (tmp_path / ".ledger" / "chatledger" / "config.toml").read_text() == (
@@ -24,7 +27,11 @@ def test_init_registers_external_chatledger_mount(tmp_path: Path) -> None:
 
 def test_init_override_idempotency_and_preserves_other_ledgers(tmp_path: Path) -> None:
     from ledgercore import write_ledger_manifest
-    from ledgercore.manifest import LedgerProjectManifest, LedgerRegistration, MountDefinition
+    from ledgercore.manifest import (
+        LedgerProjectManifest,
+        LedgerRegistration,
+        MountDefinition,
+    )
 
     cfg = initialize_project(tmp_path, external_root="../first-ledger")
     manifest_path = tmp_path / ".ledger" / "ledger.toml"
@@ -46,6 +53,9 @@ def test_init_override_idempotency_and_preserves_other_ledgers(tmp_path: Path) -
 
     updated = initialize_project(tmp_path, external_root="../second-ledger")
     manifest_after = read_ledger_manifest(manifest_path)
-    assert manifest_after.ledgers["chatledger"].mounts["data"].external_root == "../second-ledger"
+    assert (
+        manifest_after.ledgers["chatledger"].mounts["data"].external_root
+        == "../second-ledger"
+    )
     assert "other" in manifest_after.ledgers
     assert updated.data_root != cfg.data_root

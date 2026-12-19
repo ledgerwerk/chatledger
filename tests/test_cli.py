@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 
 from chatledger.cli import main
+from chatledger.config import load_config
+from chatledger.store import ChatStore
 
 
 def test_skill_facing_cli_workflow(tmp_path: Path, monkeypatch, capsys) -> None:
@@ -15,13 +17,28 @@ def test_skill_facing_cli_workflow(tmp_path: Path, monkeypatch, capsys) -> None:
     chat_id = capsys.readouterr().out.strip()
     assert chat_id.startswith("chat-")
 
-    assert main(["turn", "start", "--chat", chat_id, "--question", "A question", "--json"]) == 0
+    assert (
+        main(["turn", "start", "--chat", chat_id, "--question", "A question", "--json"])
+        == 0
+    )
     turn = json.loads(capsys.readouterr().out)
     assert turn["status"] == "running"
 
-    assert main(
-        ["turn", "finish", turn["id"], "--answer", "An answer", "--model", "ambient/model", "--json"]
-    ) == 0
+    assert (
+        main(
+            [
+                "turn",
+                "finish",
+                turn["id"],
+                "--answer",
+                "An answer",
+                "--model",
+                "ambient/model",
+                "--json",
+            ]
+        )
+        == 0
+    )
     finished = json.loads(capsys.readouterr().out)
     assert finished["model"] == "ambient/model"
 
@@ -36,22 +53,39 @@ def test_skill_facing_cli_workflow(tmp_path: Path, monkeypatch, capsys) -> None:
 
     artifact_path = tmp_path / "answer.txt"
     artifact_path.write_text("artifact body\n", encoding="utf-8")
-    assert main(
-        ["artifact", "add", str(artifact_path), "--chat", chat_id, "--turn", turn["id"], "--json"]
-    ) == 0
+    assert (
+        main(
+            [
+                "artifact",
+                "add",
+                str(artifact_path),
+                "--chat",
+                chat_id,
+                "--turn",
+                turn["id"],
+                "--json",
+            ]
+        )
+        == 0
+    )
     artifact = json.loads(capsys.readouterr().out)
     assert len(artifact["sha256"]) == 64
     assert main(["artifacts", chat_id]) == 0
     assert artifact["id"] in capsys.readouterr().out
 
 
-def test_turn_fail_leaves_question_in_transcript(tmp_path: Path, monkeypatch, capsys) -> None:
+def test_turn_fail_leaves_question_in_transcript(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
     monkeypatch.chdir(tmp_path)
     assert main(["init"]) == 0
     capsys.readouterr()
     assert main(["chat", "new", "--title", "Durable question"]) == 0
     chat_id = capsys.readouterr().out.strip()
-    assert main(["turn", "start", "--chat", chat_id, "--question", "Keep this question"]) == 0
+    assert (
+        main(["turn", "start", "--chat", chat_id, "--question", "Keep this question"])
+        == 0
+    )
     turn_id = capsys.readouterr().out.strip()
     assert main(["turn", "fail", turn_id, "agent stopped"]) == 0
     assert capsys.readouterr().out.strip() == turn_id
@@ -59,21 +93,29 @@ def test_turn_fail_leaves_question_in_transcript(tmp_path: Path, monkeypatch, ca
     assert "Keep this question" in capsys.readouterr().out
 
 
-def test_show_labels_running_and_failed_turns(tmp_path: Path, monkeypatch, capsys) -> None:
+def test_show_labels_running_and_failed_turns(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
     monkeypatch.chdir(tmp_path)
     assert main(["init"]) == 0
     capsys.readouterr()
     assert main(["chat", "new", "--title", "Turn statuses"]) == 0
     chat_id = capsys.readouterr().out.strip()
 
-    assert main(["turn", "start", "--chat", chat_id, "--question", "Running question"]) == 0
+    assert (
+        main(["turn", "start", "--chat", chat_id, "--question", "Running question"])
+        == 0
+    )
     running_turn_id = capsys.readouterr().out.strip()
     assert main(["show", chat_id]) == 0
     assert "## YOU (running)\n" in capsys.readouterr().out
 
     assert main(["turn", "fail", running_turn_id, "agent stopped"]) == 0
     capsys.readouterr()
-    assert main(["turn", "start", "--chat", chat_id, "--question", "Another question"]) == 0
+    assert (
+        main(["turn", "start", "--chat", chat_id, "--question", "Another question"])
+        == 0
+    )
     capsys.readouterr()
 
     assert main(["show", chat_id]) == 0
@@ -82,15 +124,37 @@ def test_show_labels_running_and_failed_turns(tmp_path: Path, monkeypatch, capsy
     assert "## YOU (running)\n" in transcript
 
 
-
-def test_doctor_lists_running_turns_without_repair(tmp_path: Path, monkeypatch, capsys) -> None:
+def test_doctor_lists_running_turns_without_repair(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
     monkeypatch.chdir(tmp_path)
     assert main(["init"]) == 0
     capsys.readouterr()
     assert main(["chat", "new", "--title", "Doctor recovery"]) == 0
     chat_id = capsys.readouterr().out.strip()
-    assert main(["turn", "start", "--chat", chat_id, "--question", "A stale question"]) == 0
+    assert (
+        main(["turn", "start", "--chat", chat_id, "--question", "A stale question"])
+        == 0
+    )
     turn_id = capsys.readouterr().out.strip()
+    store = ChatStore(load_config(tmp_path))
+    _, turn = store.resolve_turn(turn_id)
+    orphan_id = "msg-00000000-0000-7000-8000-000000000001"
+    store._write_message(
+        chat_id,
+        orphan_id,
+        metadata={
+            "schema": "chatledger.message.v1",
+            "id": orphan_id,
+            "chat": chat_id,
+            "turn": turn_id,
+            "role": "user",
+            "created_at": str(turn["created_at"]),
+        },
+        body="orphan body",
+    )
+    orphan_path = store.chat_root(chat_id) / "messages" / f"{orphan_id}.md"
+    orphan_before = orphan_path.read_bytes()
 
     assert main(["doctor"]) == 0
     output = capsys.readouterr().out
@@ -98,13 +162,18 @@ def test_doctor_lists_running_turns_without_repair(tmp_path: Path, monkeypatch, 
     assert f"chat_id={chat_id}" in output
     assert "age=" in output
     assert "question='A stale question'" in output
+    assert "Integrity findings:" in output
+    assert "orphan message" in output
+    assert str(orphan_path) in output
+    assert orphan_path.read_bytes() == orphan_before
 
     assert main(["show", chat_id]) == 0
     assert "## YOU (running)" in capsys.readouterr().out
 
 
-
-def test_list_sorts_chats_and_preserves_search_output(tmp_path: Path, monkeypatch, capsys) -> None:
+def test_list_sorts_chats_and_preserves_search_output(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
     monkeypatch.chdir(tmp_path)
     assert main(["init", "--external-root", "ledger-data"]) == 0
     capsys.readouterr()
@@ -144,7 +213,6 @@ def test_list_sorts_chats_and_preserves_search_output(tmp_path: Path, monkeypatc
 
     assert main(["chats", "--find", "alpha"]) == 0
     assert capsys.readouterr().out == expected(["alpha"])
-
 
 
 def test_view_shows_most_recent_chat_and_supports_tail(
