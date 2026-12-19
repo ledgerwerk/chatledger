@@ -1,0 +1,24 @@
+{
+  "mode": "names",
+  "protect_signatures": false,
+  "schema_version": 2,
+  "symbols": {
+    "chatledger/store.py:ChatStore.integrity_diagnostics": {
+      "behavior": {
+        "fingerprint": "b184f5c0df04896d5cd6b33974046e14b6d923865a8864697c48daad5e46bbcb",
+        "payload": [
+          {
+            "expression": "__return__ == sorted(set(__return__))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "chatledger/store.py:ChatStore.integrity_diagnostics",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    }
+  }
+}

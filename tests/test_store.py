@@ -586,3 +586,74 @@ def test_doctor_reports_malformed_turn_reference_without_mutation(
         for item in diagnostics
     )
     assert turn_path.read_bytes() == before
+
+
+def test_integrity_diagnostics_are_sorted_deduplicated_and_read_only(
+    tmp_path: Path,
+) -> None:
+    store = ChatStore(initialize_project(tmp_path))
+    chat_id = str(store.create_chat()["id"])
+    turn = store.start_turn(chat_id, "Question")
+    turn_path = store._turn_path(chat_id, str(turn["id"]))
+    payload = json.loads(turn_path.read_text(encoding="utf-8"))
+    missing_artifact_id = "artifact-00000000-0000-7000-8000-000000000001"
+    payload["artifacts"] = [missing_artifact_id, missing_artifact_id]
+    turn_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    orphan_id = "msg-00000000-0000-7000-8000-000000000002"
+    store._write_message(
+        chat_id,
+        orphan_id,
+        metadata={
+            "schema": "chatledger.message.v1",
+            "id": orphan_id,
+            "chat": chat_id,
+            "turn": str(turn["id"]),
+            "role": "user",
+            "created_at": str(turn["created_at"]),
+        },
+        body="orphan body",
+    )
+    orphan_path = store.chat_root(chat_id) / "messages" / f"{orphan_id}.md"
+
+    def snapshot() -> dict[str, tuple[bool, bytes | None]]:
+        return {
+            path.relative_to(store.data_root).as_posix(): (
+                path.is_dir(),
+                path.read_bytes() if path.is_file() else None,
+            )
+            for path in sorted(store.data_root.rglob("*"))
+        }
+
+    before = snapshot()
+    diagnostics = store.integrity_diagnostics()
+
+    assert diagnostics == sorted(
+        [
+            f"{orphan_path}: orphan message (not referenced by a turn)",
+            (
+                f"{turn_path}: turn {turn['id']} references missing artifact "
+                f"{missing_artifact_id}"
+            ),
+        ]
+    )
+    assert snapshot() == before
+
+
+def test_integrity_diagnostics_reject_symlinked_chat_directories(
+    tmp_path: Path,
+) -> None:
+    store = ChatStore(initialize_project(tmp_path))
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    outside_chat = outside / "chat.json"
+    outside_chat.write_text("{}", encoding="utf-8")
+    symlink = store.chats_root / "chat-00000000-0000-7000-8000-000000000003"
+    symlink.symlink_to(outside, target_is_directory=True)
+    before = outside_chat.read_bytes()
+
+    assert store.integrity_diagnostics() == [
+        f"{symlink}: Managed path contains a symlink: {symlink}"
+    ]
+    assert symlink.is_symlink()
+    assert outside_chat.read_bytes() == before

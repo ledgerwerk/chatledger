@@ -1,0 +1,4268 @@
+{
+  "config_key": "31aad6551b8573218e0524a3cdee9df4127420f56105889ddd2d3ec3e14434cd",
+  "entries": {
+    "25a9d7f9168f558084be1afa3ebd46acf7ae23f14367658a9fd1ef15e61ab544": {
+      "content_hash": "48e7f3a71d4f8885ecdb2d8eacd385688a88351beddab54efac306e01c1275bb",
+      "path": "chatledger/_version.py",
+      "payload_hash": "59e1021b28bf61d7d830e668c4abc2fac1d57f5a23e3611a787000215d94b4c4",
+      "surface": null,
+      "symbols": []
+    },
+    "3afe0c71d220f56dd7617d41da875a9434b1c306969b8aa94aed561eac7a6afd": {
+      "content_hash": "86a17682d7035b5a6cdba4183a0078d76b532eab059810e32cf4406249b6bb83",
+      "path": "chatledger/store.py",
+      "payload_hash": "54ba840caa412d8431e8efd4bbd8f8a2c1b2a7dcd623eec16e520196d4928f07",
+      "surface": null,
+      "symbols": [
+        {
+          "annotated_parameters": ["method"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 35,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 29,
+          "parameters": ["method"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_project_locked",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Subscript(value=Name(id='Callable', ctx=Load()), slice=Tuple(elts=[Constant(value=Ellipsis), Name(id='R', ctx=Load())], ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "method"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='Callable', ctx=Load()), slice=Tuple(elts=[Constant(value=Ellipsis), Name(id='R', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "4acef163a31c9f183b2de2762f0a281d0826fb9a707cb26660e791dcbbb96492",
+          "symbol": "chatledger/store.py:_project_locked"
+        },
+        {
+          "annotated_parameters": ["self", "args", "kwargs"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 33,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 31,
+          "parameters": ["self", "args", "kwargs"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_project_locked.wrapper",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [
+              "Call(func=Name(id='wraps', ctx=Load()), args=[Name(id='method', ctx=Load())])"
+            ],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='object', ctx=Load())",
+                "default": null,
+                "kind": "var_positional",
+                "name": "args"
+              },
+              {
+                "annotation": "Name(id='object', ctx=Load())",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "return_annotation": "Name(id='R', ctx=Load())"
+          },
+          "source_hash": "092f1ecaa0bd214753d9833b63cbb24323dd50ec7346be54ff1001777994736c",
+          "symbol": "chatledger/store.py:_project_locked.wrapper"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 39,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 38,
+          "parameters": [],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "now_iso",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "9aa44f6e05d6b5bd6b50450975ff38021c9d31a127520ac384f0d7415e635450",
+          "symbol": "chatledger/store.py:now_iso"
+        },
+        {
+          "annotated_parameters": ["kind"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 43,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 42,
+          "parameters": ["kind"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "new_id",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "kind"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "39d987ea8ddce303b465b0ad8df8b76d1da7d916bdb74de182fcad428fb01bae",
+          "symbol": "chatledger/store.py:new_id"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 54,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "class",
+          "lineno": 47,
+          "parameters": [],
+          "path": "chatledger/store.py",
+          "purity_facts": null,
+          "qualname": "Message",
+          "return_annotated": false,
+          "signature": null,
+          "source_hash": "84d6192b563ee0b0a316b4c812a6ab910653405617d2f3b11657dac1f3b588c6",
+          "symbol": "chatledger/store.py:Message"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 75,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "class",
+          "lineno": 58,
+          "parameters": [],
+          "path": "chatledger/store.py",
+          "purity_facts": null,
+          "qualname": "_IntegrityScan",
+          "return_annotated": false,
+          "signature": null,
+          "source_hash": "9f93722469a88312cda5cf8b29f30859d94797781a5b7fba5a6a3feb440a96ae",
+          "symbol": "chatledger/store.py:_IntegrityScan"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 1030,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "class",
+          "lineno": 78,
+          "parameters": [],
+          "path": "chatledger/store.py",
+          "purity_facts": null,
+          "qualname": "ChatStore",
+          "return_annotated": false,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='ChatledgerConfig', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "config"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "4400d643db866cc74a2ab2036cb019391782e747fb0f206b47260c4d90b0e5b1",
+          "symbol": "chatledger/store.py:ChatStore"
+        },
+        {
+          "annotated_parameters": ["config"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 86,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 79,
+          "parameters": ["self", "config"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.__init__",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='ChatledgerConfig', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "config"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "e305a93353fab426afd633b7e30a4003221661e1224cb225dba579565c4a2ce2",
+          "symbol": "chatledger/store.py:ChatStore.__init__"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 90,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 88,
+          "parameters": ["self"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._project_lock",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "return_annotation": "Name(id='FileLock', ctx=Load())"
+          },
+          "source_hash": "04c2725d1d7d62b89c4af06ae7b5c58dd03879e4d685f670aa895650a5baac58",
+          "symbol": "chatledger/store.py:ChatStore._project_lock"
+        },
+        {
+          "annotated_parameters": ["value", "kind"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 98,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 93,
+          "parameters": ["value", "kind"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._validate_id",
+          "return_annotated": true,
+          "signature": {
+            "decorators": ["Name(id='staticmethod', ctx=Load())"],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": "Name(id='object', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "kind"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "806b69f1668407f6a9a8c13204848412bc341004f15ea1fe820489afda7dbc68",
+          "symbol": "chatledger/store.py:ChatStore._validate_id"
+        },
+        {
+          "annotated_parameters": ["value", "kind"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 108,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 101,
+          "parameters": ["value", "kind"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._validate_lookup",
+          "return_annotated": true,
+          "signature": {
+            "decorators": ["Name(id='staticmethod', ctx=Load())"],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "kind"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "501a3281a6214bed05a6734ab16341dddfe95ba67d581718e92a68690cd37c90",
+          "symbol": "chatledger/store.py:ChatStore._validate_lookup"
+        },
+        {
+          "annotated_parameters": ["path"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 124,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 110,
+          "parameters": ["self", "path"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._managed_path",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "path"
+              }
+            ],
+            "return_annotation": "Name(id='Path', ctx=Load())"
+          },
+          "source_hash": "1d7fbe0f477b557ad797cfcb4d5a4df4a039b9db8abe3287b9ce27276a307a60",
+          "symbol": "chatledger/store.py:ChatStore._managed_path"
+        },
+        {
+          "annotated_parameters": ["path"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 131,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 126,
+          "parameters": ["self", "path"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._make_managed_directory",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "path"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "a48767dce2bc6995002a3457a6d6b69dfd7e5bd7b92a60ac5789bc8beb51800f",
+          "symbol": "chatledger/store.py:ChatStore._make_managed_directory"
+        },
+        {
+          "annotated_parameters": ["chat_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 145,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 133,
+          "parameters": ["self", "chat_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._read_chat_record",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "8f292564d9da6c357964dfa9a0632a157befa2005506ceff769c3370e8cba469",
+          "symbol": "chatledger/store.py:ChatStore._read_chat_record"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 158,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 147,
+          "parameters": ["self"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._chat_records",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "8bd1010318025c0b1bea07a7d0231b686cff1ffff24587fe6e04e5ef043b4d04",
+          "symbol": "chatledger/store.py:ChatStore._chat_records"
+        },
+        {
+          "annotated_parameters": ["chat_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 180,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 160,
+          "parameters": ["self", "chat_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._read_turn_records",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "5808bffdead222080b595ffa957e632b8e2a6eb656e8f450fe7ecb720a44bf28",
+          "symbol": "chatledger/store.py:ChatStore._read_turn_records"
+        },
+        {
+          "annotated_parameters": ["payload"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 206,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 182,
+          "parameters": ["self", "payload"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._artifact_payload_path",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "payload"
+              }
+            ],
+            "return_annotation": "Name(id='Path', ctx=Load())"
+          },
+          "source_hash": "a4871f1ca1cbd489aab8482931decf41b06ecd785b7bb5b8af5d97dab1d0bbf4",
+          "symbol": "chatledger/store.py:ChatStore._artifact_payload_path"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 227,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 208,
+          "parameters": ["self"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._artifact_records",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "5a5eb6c68728f905bf84fa3d5b88e87fd612edb64cd704af681459fd316b0da0",
+          "symbol": "chatledger/store.py:ChatStore._artifact_records"
+        },
+        {
+          "annotated_parameters": ["title"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 245,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 230,
+          "parameters": ["self", "title"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.create_chat",
+          "return_annotated": true,
+          "signature": {
+            "decorators": ["Name(id='_project_locked', ctx=Load())"],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "BinOp(left=Name(id='str', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "keyword_only",
+                "name": "title"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "9e33f0c28f13927b0364c911949f5073948f966deff069b8786a37d6ba2664cf",
+          "symbol": "chatledger/store.py:ChatStore.create_chat"
+        },
+        {
+          "annotated_parameters": ["value"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 284,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 247,
+          "parameters": ["self", "value"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.resolve_chat_id",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "5fdba6d3fce53d260eb30a1644d843f8f725887b323ba65b60e59afe364cdb80",
+          "symbol": "chatledger/store.py:ChatStore.resolve_chat_id"
+        },
+        {
+          "annotated_parameters": ["value", "chats", "candidates"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 299,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 287,
+          "parameters": ["value", "chats", "candidates"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._ambiguous_chats",
+          "return_annotated": true,
+          "signature": {
+            "decorators": ["Name(id='staticmethod', ctx=Load())"],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chats"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "candidates"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "95c6f02146701541a4d933f021b65f6b6299ef6af6854b8af6b9bbab14a372f5",
+          "symbol": "chatledger/store.py:ChatStore._ambiguous_chats"
+        },
+        {
+          "annotated_parameters": ["value"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 318,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 301,
+          "parameters": ["self", "value"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.resolve_turn",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='tuple', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "46f56b2ee92b4fd22edcacf0d4632096f0c4023d854d1a9916cb4b10dbf55633",
+          "symbol": "chatledger/store.py:ChatStore.resolve_turn"
+        },
+        {
+          "annotated_parameters": ["chat_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 322,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 320,
+          "parameters": ["self", "chat_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.chat_root",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              }
+            ],
+            "return_annotation": "Name(id='Path', ctx=Load())"
+          },
+          "source_hash": "3348bd5b5c831cf109da20cdf3f98f860c7cd6bc8f7d61f43d585e709ab28579",
+          "symbol": "chatledger/store.py:ChatStore.chat_root"
+        },
+        {
+          "annotated_parameters": ["chat_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 326,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 324,
+          "parameters": ["self", "chat_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.get_chat",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "0a3d8944622844e0d6b3ccfb5d69bf15003c585650796c1c508cb843e6b16bce",
+          "symbol": "chatledger/store.py:ChatStore.get_chat"
+        },
+        {
+          "annotated_parameters": ["find", "sort"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 372,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 328,
+          "parameters": ["self", "find", "sort"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.list_chats",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "BinOp(left=Name(id='str', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "keyword_only",
+                "name": "find"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": "Constant(value='updated')",
+                "kind": "keyword_only",
+                "name": "sort"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "fd35293d2cbc298d233286380053b1a74cec2202f733c4cf7098fdbc9beba9a1",
+          "symbol": "chatledger/store.py:ChatStore.list_chats"
+        },
+        {
+          "annotated_parameters": ["chat_id", "question"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 406,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 375,
+          "parameters": ["self", "chat_id", "question"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.start_turn",
+          "return_annotated": true,
+          "signature": {
+            "decorators": ["Name(id='_project_locked', ctx=Load())"],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "question"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "a0b80dc9e1785d8e54567c6f70486869241d68f0a0c15b80569f34f0f0ca4786",
+          "symbol": "chatledger/store.py:ChatStore.start_turn"
+        },
+        {
+          "annotated_parameters": ["turn_id", "answer", "model"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 465,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 409,
+          "parameters": ["self", "turn_id", "answer", "model"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.finish_turn",
+          "return_annotated": true,
+          "signature": {
+            "decorators": ["Name(id='_project_locked', ctx=Load())"],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn_id"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "answer"
+              },
+              {
+                "annotation": "BinOp(left=Name(id='str', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "keyword_only",
+                "name": "model"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "6c3ae1e448697badfbdf82f22d0669599d6f201a66790bdd334d577b71de2a1d",
+          "symbol": "chatledger/store.py:ChatStore.finish_turn"
+        },
+        {
+          "annotated_parameters": ["turn_id", "error"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 487,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 468,
+          "parameters": ["self", "turn_id", "error"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.fail_turn",
+          "return_annotated": true,
+          "signature": {
+            "decorators": ["Name(id='_project_locked', ctx=Load())"],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn_id"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "error"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "c181600a06368e0d37cb81aaefe57d3adfbb2240c5fbbfc77488b0527c1eefff",
+          "symbol": "chatledger/store.py:ChatStore.fail_turn"
+        },
+        {
+          "annotated_parameters": ["chat_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 544,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 489,
+          "parameters": ["self", "chat_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.get_messages",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='Message', ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "3d3d69681e22d9885d7c4628ee4a770023ba48733e23fbfb37afc80e63151bd5",
+          "symbol": "chatledger/store.py:ChatStore.get_messages"
+        },
+        {
+          "annotated_parameters": ["chat_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 555,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 546,
+          "parameters": ["self", "chat_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.get_turns",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "4ee56922500e84f282e5eb71fc91860255aa3fe1cbe6589a4a094d5cc32d6d0a",
+          "symbol": "chatledger/store.py:ChatStore.get_turns"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 585,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 557,
+          "parameters": ["self"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.list_running_turns",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "4f96cc4df3e2659eed22cfce345bd86d9f7b2f8803a3083cdcc09410e8a648ea",
+          "symbol": "chatledger/store.py:ChatStore.list_running_turns"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [
+            {
+              "expression": "__return__ == sorted(set(__return__))",
+              "kind": "post",
+              "raw": "post: __return__ == sorted(set(__return__))"
+            }
+          ],
+          "docstring_present": true,
+          "effects": [],
+          "end_lineno": 598,
+          "has_behavior_contract": true,
+          "has_contract": true,
+          "has_declaration": true,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 587,
+          "parameters": ["self"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.integrity_diagnostics",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "7970c70a7c8bfed2533824d42eadc03aed7812cbd9839d69be8163f59f3fd161",
+          "symbol": "chatledger/store.py:ChatStore.integrity_diagnostics"
+        },
+        {
+          "annotated_parameters": ["scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 609,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 600,
+          "parameters": ["self", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._scan_chat_tree",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "7d0abfcc386b75676919c5e16639ac4c66c40f3678b06bebab29771dd4c1e701",
+          "symbol": "chatledger/store.py:ChatStore._scan_chat_tree"
+        },
+        {
+          "annotated_parameters": ["directory", "scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 638,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 611,
+          "parameters": ["self", "directory", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._scan_chat_directory",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "directory"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "4345d3b656564025943e1bac5985a3018d5cc64ba63dd58d9c4c1de20fb4dab1",
+          "symbol": "chatledger/store.py:ChatStore._scan_chat_directory"
+        },
+        {
+          "annotated_parameters": ["directory", "chat_id", "scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 657,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 640,
+          "parameters": ["self", "directory", "chat_id", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._scan_turns",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "directory"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "a2313f40a48b058733d116d942a743970b2f9472e062686e64a445a661506667",
+          "symbol": "chatledger/store.py:ChatStore._scan_turns"
+        },
+        {
+          "annotated_parameters": ["turn_path", "chat_id", "scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 685,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 659,
+          "parameters": ["self", "turn_path", "chat_id", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._scan_turn",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn_path"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "1aaa819fa878819e1cdf25065522680481e6109e155ccf79c6b93cb4dac42213",
+          "symbol": "chatledger/store.py:ChatStore._scan_turn"
+        },
+        {
+          "annotated_parameters": [
+            "turn",
+            "turn_id",
+            "chat_id",
+            "turn_path",
+            "scan"
+          ],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 712,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 687,
+          "parameters": [
+            "self",
+            "turn",
+            "turn_id",
+            "chat_id",
+            "turn_path",
+            "scan"
+          ],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._collect_turn_message_references",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn_id"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn_path"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "4f2626f0c9ff8c499f8bafa0543bc0dc1f1f8c280dfbcf6cddb189eb8ff4a8fb",
+          "symbol": "chatledger/store.py:ChatStore._collect_turn_message_references"
+        },
+        {
+          "annotated_parameters": [
+            "turn",
+            "turn_id",
+            "chat_id",
+            "turn_path",
+            "scan"
+          ],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 730,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 714,
+          "parameters": [
+            "self",
+            "turn",
+            "turn_id",
+            "chat_id",
+            "turn_path",
+            "scan"
+          ],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._collect_turn_artifact_references",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn_id"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn_path"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "b643fa183de6848dc4b1f4eae13cae09f308efc1807450fcdb9983ee32002d85",
+          "symbol": "chatledger/store.py:ChatStore._collect_turn_artifact_references"
+        },
+        {
+          "annotated_parameters": ["directory", "chat_id", "scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 752,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 732,
+          "parameters": ["self", "directory", "chat_id", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._scan_messages",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "directory"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "0e3d5a4d062117b00d3dd626b9f9fabf8dd8188540cd1bb9f50e1ac32fdee935",
+          "symbol": "chatledger/store.py:ChatStore._scan_messages"
+        },
+        {
+          "annotated_parameters": ["message_path", "chat_id", "scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 785,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 754,
+          "parameters": ["self", "message_path", "chat_id", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._scan_message",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "message_path"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "2e560be96ac5a45a6e41c76f1b768c3cb604f447b28a8cfe026871860332d6b9",
+          "symbol": "chatledger/store.py:ChatStore._scan_message"
+        },
+        {
+          "annotated_parameters": ["scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 795,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 787,
+          "parameters": ["self", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._report_missing_messages",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "6abc31ab41467c484ce7faa8d1d7238b5910b3e02324baa0f71e198f5fdf4fe5",
+          "symbol": "chatledger/store.py:ChatStore._report_missing_messages"
+        },
+        {
+          "annotated_parameters": ["scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 808,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 797,
+          "parameters": ["self", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._scan_artifact_tree",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "c4694251ffec21ea3056f0ca620ef60064d29b5cc914e48cbf21749e80e1bc35",
+          "symbol": "chatledger/store.py:ChatStore._scan_artifact_tree"
+        },
+        {
+          "annotated_parameters": ["directory", "scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 841,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 810,
+          "parameters": ["self", "directory", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._scan_artifact_directory",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "directory"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "993f904f7cd361d04e199cce06f26cd5a79b5b7dfc8b1287263f957aff2e2558",
+          "symbol": "chatledger/store.py:ChatStore._scan_artifact_directory"
+        },
+        {
+          "annotated_parameters": ["scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 859,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 843,
+          "parameters": ["self", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._report_missing_artifact_references",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "8dff5e8b008504df6dde8b320d0ff45ada0834abb5a6454e33bcc3596f8ceb86",
+          "symbol": "chatledger/store.py:ChatStore._report_missing_artifact_references"
+        },
+        {
+          "annotated_parameters": ["scan"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 886,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 861,
+          "parameters": ["self", "scan"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._report_artifact_turn_links",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='_IntegrityScan', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scan"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "06616b8e7cf010e75af976dc56a381ff90b85ef89f6816d765dd68e4d5fa4fa4",
+          "symbol": "chatledger/store.py:ChatStore._report_artifact_turn_links"
+        },
+        {
+          "annotated_parameters": ["source", "chat_id", "turn_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 940,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 889,
+          "parameters": ["self", "source", "chat_id", "turn_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.add_artifact",
+          "return_annotated": true,
+          "signature": {
+            "decorators": ["Name(id='_project_locked', ctx=Load())"],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "source"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "keyword_only",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "BinOp(left=Name(id='str', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "keyword_only",
+                "name": "turn_id"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "f6be34ed539048ebf17691c1deeac506376cbd71a5ace24ca3062b2eca4111e7",
+          "symbol": "chatledger/store.py:ChatStore.add_artifact"
+        },
+        {
+          "annotated_parameters": ["chat_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 945,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 942,
+          "parameters": ["self", "chat_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.list_artifacts",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "98ee8269fc42f7a283178c32e6421095cf8c3e165e439f5af6c8e8790eb5b327",
+          "symbol": "chatledger/store.py:ChatStore.list_artifacts"
+        },
+        {
+          "annotated_parameters": ["chat_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 985,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 947,
+          "parameters": ["self", "chat_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore.export_markdown",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "53082629b612320d27e599b75d9489984122bb18ff7e9cecbf2d260bd821af8a",
+          "symbol": "chatledger/store.py:ChatStore.export_markdown"
+        },
+        {
+          "annotated_parameters": ["chat_id", "message_id", "metadata", "body"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 1006,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 987,
+          "parameters": ["self", "chat_id", "message_id", "metadata", "body"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._write_message",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "message_id"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='object', ctx=Load())], ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "keyword_only",
+                "name": "metadata"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "keyword_only",
+                "name": "body"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "38172572aadb78b3905d9ae053b2ca3fa587c8815edb2de97e254997ca7ffc71",
+          "symbol": "chatledger/store.py:ChatStore._write_message"
+        },
+        {
+          "annotated_parameters": ["chat_id", "turn_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 1010,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 1008,
+          "parameters": ["self", "chat_id", "turn_id"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._turn_path",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "turn_id"
+              }
+            ],
+            "return_annotation": "Name(id='Path', ctx=Load())"
+          },
+          "source_hash": "22078c9aa1a60202cabf46780697e38ce79e866df480bdd80512b5caabf8abc7",
+          "symbol": "chatledger/store.py:ChatStore._turn_path"
+        },
+        {
+          "annotated_parameters": ["chat_id", "title_from_first_question"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 1030,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 1012,
+          "parameters": ["self", "chat_id", "title_from_first_question"],
+          "path": "chatledger/store.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ChatStore._touch_chat",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "method",
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": "Constant(value=False)",
+                "kind": "keyword_only",
+                "name": "title_from_first_question"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "3edaa32f142eee5c292aada76581f121efa16e090b722b9a91af1163e955c2f5",
+          "symbol": "chatledger/store.py:ChatStore._touch_chat"
+        }
+      ]
+    },
+    "43e8e9c34ec8e6396f6f4e85467dee9b62188f6f487286199e3efd87b008e9fa": {
+      "content_hash": "d550708abfd6499d759c62ec2e898b8195a4105cafaf1eaafb48eacdb833bae2",
+      "path": "chatledger/config.py",
+      "payload_hash": "fd0afb1fef64222d4c895842a91fef349ef4afc956de40754763fb7c4c5758b8",
+      "surface": null,
+      "symbols": [
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 28,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "class",
+          "lineno": 26,
+          "parameters": [],
+          "path": "chatledger/config.py",
+          "purity_facts": null,
+          "qualname": "ChatledgerConfig",
+          "return_annotated": false,
+          "signature": null,
+          "source_hash": "a7ad32474b56e35d30d4593032264292262b4ec9c2cc5c0122c04a745220f9c3",
+          "symbol": "chatledger/config.py:ChatledgerConfig"
+        },
+        {
+          "annotated_parameters": ["start"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 38,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 31,
+          "parameters": ["start"],
+          "path": "chatledger/config.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "find_project_root",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "BinOp(left=Name(id='Path', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "positional_or_keyword",
+                "name": "start"
+              }
+            ],
+            "return_annotation": "Name(id='Path', ctx=Load())"
+          },
+          "source_hash": "386d007eeca80f7a118a60f9cceae6699de09f11942864f48446f86a97f5a904",
+          "symbol": "chatledger/config.py:find_project_root"
+        },
+        {
+          "annotated_parameters": [
+            "project_root",
+            "project_name",
+            "external_root"
+          ],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 86,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 41,
+          "parameters": ["project_root", "project_name", "external_root"],
+          "path": "chatledger/config.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "initialize_project",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "project_root"
+              },
+              {
+                "annotation": "BinOp(left=Name(id='str', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "keyword_only",
+                "name": "project_name"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": "Name(id='DEFAULT_EXTERNAL_ROOT', ctx=Load())",
+                "kind": "keyword_only",
+                "name": "external_root"
+              }
+            ],
+            "return_annotation": "Name(id='ChatledgerConfig', ctx=Load())"
+          },
+          "source_hash": "cc99f8bcaee8c2f07eb7f66141b4b08d83c8bb4e30de1766b2bde13936d6962d",
+          "symbol": "chatledger/config.py:initialize_project"
+        },
+        {
+          "annotated_parameters": ["project_root"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 118,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 89,
+          "parameters": ["project_root"],
+          "path": "chatledger/config.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "load_config",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "BinOp(left=Name(id='Path', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "positional_or_keyword",
+                "name": "project_root"
+              }
+            ],
+            "return_annotation": "Name(id='ChatledgerConfig', ctx=Load())"
+          },
+          "source_hash": "321021b2c38fc2045b21eba56be9bd8dbfe753b419635378ac162c3799e71f2a",
+          "symbol": "chatledger/config.py:load_config"
+        }
+      ]
+    },
+    "708e0a2b5ba7680346c53a34b0bb2255ec341ba7b834338218dbd6c910757a27": {
+      "content_hash": "3ba8f00cd424c5411f75bc82a428161415867c9968d8e318ac3fba6fda377f8f",
+      "path": "chatledger/__main__.py",
+      "payload_hash": "59e1021b28bf61d7d830e668c4abc2fac1d57f5a23e3611a787000215d94b4c4",
+      "surface": null,
+      "symbols": []
+    },
+    "81b03229b33adb154a5db811f0fcb4d5db97e0bb0f96bf3ffbc0023b6180d0b9": {
+      "content_hash": "8c6930c7033d1bcf7e759030f4c29f79afd73db5339ea54f8f9165f891335257",
+      "path": "docs/conf.py",
+      "payload_hash": "59e1021b28bf61d7d830e668c4abc2fac1d57f5a23e3611a787000215d94b4c4",
+      "surface": null,
+      "symbols": []
+    },
+    "9e6eb0a06fd76452ccc263f78d242747ff974f0ca0e7f21867d0ae57b1e82540": {
+      "content_hash": "bc047c08ded1867295243a33d70911e2bc0463dd8466335fa1a8360078c5a3af",
+      "path": "chatledger/__init__.py",
+      "payload_hash": "59e1021b28bf61d7d830e668c4abc2fac1d57f5a23e3611a787000215d94b4c4",
+      "surface": null,
+      "symbols": []
+    },
+    "f2715db060d0179db38b16519388433c3745b1c0264c156edd290f125bf29ee0": {
+      "content_hash": "fa99f5011400feac26ae7919b7d4e148446f1fedb19fc68e565d75f872980571",
+      "path": "context_chatledger.unpack.py",
+      "payload_hash": "7e1630a405bd114317a8c48221cb8d54998c3d0eb6d2ad17cc1154adc46a0c95",
+      "surface": null,
+      "symbols": [
+        {
+          "annotated_parameters": ["s"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 34,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 33,
+          "parameters": ["s"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "normalize_newlines",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "s"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "fbdc226ac59681291f9378169511f330e1a3efabb3eab0baa6edba179aef7c8e",
+          "symbol": "context_chatledger.unpack.py:normalize_newlines"
+        },
+        {
+          "annotated_parameters": ["path"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 37,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 36,
+          "parameters": ["path"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "ensure_parent_dir",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "path"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "2cac40c4c6e8fa0a3857f43b8bf8532a8693a851cf7f8f2056942880c47465f8",
+          "symbol": "context_chatledger.unpack.py:ensure_parent_dir"
+        },
+        {
+          "annotated_parameters": ["line"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 43,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 39,
+          "parameters": ["line"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "parse_fence_open",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "line"
+              }
+            ],
+            "return_annotation": "BinOp(left=Subscript(value=Name(id='tuple', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load()), op=BitOr(), right=Constant(value=None))"
+          },
+          "source_hash": "70da50750857e07c2d80b5a9a7be3ab70a96559bca74a93d1c7bfc07ccc12e81",
+          "symbol": "context_chatledger.unpack.py:parse_fence_open"
+        },
+        {
+          "annotated_parameters": ["line", "fence"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 46,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 45,
+          "parameters": ["line", "fence"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "is_fence_close",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "line"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "fence"
+              }
+            ],
+            "return_annotation": "Name(id='bool', ctx=Load())"
+          },
+          "source_hash": "c0347aa8d3b4da2e7b7ebb00038325fd29266bbc064d5ba5c4a0304d8e5acca1",
+          "symbol": "context_chatledger.unpack.py:is_fence_close"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 52,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "class",
+          "lineno": 49,
+          "parameters": [],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": null,
+          "qualname": "RepositorySection",
+          "return_annotated": false,
+          "signature": null,
+          "source_hash": "ff9bb175af7cd687b9cf00ce48e0a184651c364f5edd60c9a51333977e057528",
+          "symbol": "context_chatledger.unpack.py:RepositorySection"
+        },
+        {
+          "annotated_parameters": ["label"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 64,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 54,
+          "parameters": ["label"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "slugify_repo_label",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "label"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "0158f86fc70b0e6f1f8ecf1a45b95e16cb893bf9b5e6ed061c0bab2202ed106b",
+          "symbol": "context_chatledger.unpack.py:slugify_repo_label"
+        },
+        {
+          "annotated_parameters": ["base_label", "used"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 74,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 66,
+          "parameters": ["base_label", "used"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_unique_slug",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "base_label"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='set', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "used"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "0a9ba0c8cdad8846e186cc495d5cba31cb312573b782a21dce48dd23d60917e6",
+          "symbol": "context_chatledger.unpack.py:_unique_slug"
+        },
+        {
+          "annotated_parameters": ["markdown_text"],
+          "clauses": [],
+          "docstring_present": true,
+          "effects": [],
+          "end_lineno": 116,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 76,
+          "parameters": ["markdown_text"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "split_repository_sections",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "markdown_text"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='RepositorySection', ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "2050efdb34a69fca170df7599081a05cb180ed6fe3d9cdd23a6c42684ac340be",
+          "symbol": "context_chatledger.unpack.py:split_repository_sections"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 124,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "class",
+          "lineno": 119,
+          "parameters": [],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": null,
+          "qualname": "PackedMarkdown",
+          "return_annotated": false,
+          "signature": null,
+          "source_hash": "f62a6aba6864a3243e606e1d1a9de6bfedff8ea35f49bdb729c24eeb565166c6",
+          "symbol": "context_chatledger.unpack.py:PackedMarkdown"
+        },
+        {
+          "annotated_parameters": ["lines"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 141,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 126,
+          "parameters": ["lines"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_iter_fenced_blocks",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "lines"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='Iterator', ctx=Load()), slice=Subscript(value=Name(id='tuple', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "33d46966c92de1f481d96c66921ff7373326a5dac6651d27b165ce838530f99d",
+          "symbol": "context_chatledger.unpack.py:_iter_fenced_blocks"
+        },
+        {
+          "annotated_parameters": ["title", "text_lines"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 174,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 143,
+          "parameters": ["title", "text_lines"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_section_bounds",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "title"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "text_lines"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='tuple', ctx=Load()), slice=Tuple(elts=[Name(id='int', ctx=Load()), Name(id='int', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "e49953719fe11e5cdc494a6085b42f3d7d17341d93f6a87a59ad729e77859968",
+          "symbol": "context_chatledger.unpack.py:_section_bounds"
+        },
+        {
+          "annotated_parameters": ["text_lines"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 211,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 176,
+          "parameters": ["text_lines"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_parse_function_library",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "text_lines"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "443753083e2777f2461b6c7fb3e2e932adf27eaad33ea39d3112fddcd9213a05",
+          "symbol": "context_chatledger.unpack.py:_parse_function_library"
+        },
+        {
+          "annotated_parameters": ["text_lines"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 251,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 213,
+          "parameters": ["text_lines"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_parse_stubbed_files",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "text_lines"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "6e19563dae881a3a20dc89bc1fdf634d1ca81b581a9d271252b67cbde0d4230e",
+          "symbol": "context_chatledger.unpack.py:_parse_stubbed_files"
+        },
+        {
+          "annotated_parameters": ["text"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 281,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 253,
+          "parameters": ["text"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "parse_packed_markdown",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "text"
+              }
+            ],
+            "return_annotation": "Name(id='PackedMarkdown', ctx=Load())"
+          },
+          "source_hash": "2e56df9afbb2bb529bf1bdd1a8cc81dfb1e5f7816a1797ee16a694cf07addf33",
+          "symbol": "context_chatledger.unpack.py:parse_packed_markdown"
+        },
+        {
+          "annotated_parameters": ["s"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 284,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 283,
+          "parameters": ["s"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_ws_len",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "s"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "bdc89966a46e707cf31b1ec9f7dcc3b816259f80eebd0b01aa75439ff3c021db",
+          "symbol": "context_chatledger.unpack.py:_ws_len"
+        },
+        {
+          "annotated_parameters": [
+            "stub",
+            "defs",
+            "canonical",
+            "strict",
+            "issues"
+          ],
+          "clauses": [],
+          "docstring_present": true,
+          "effects": [],
+          "end_lineno": 399,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 286,
+          "parameters": ["stub", "defs", "canonical", "strict", "issues"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_apply_canonical_into_stub",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "stub"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='dict', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "defs"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "canonical"
+              },
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": "Constant(value=False)",
+                "kind": "keyword_only",
+                "name": "strict"
+              },
+              {
+                "annotation": "BinOp(left=Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "keyword_only",
+                "name": "issues"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "dea1af41cb09be7ba74c7e6cf15524bff6d8cc14a5bc74e0396f67900e30a1ad",
+          "symbol": "context_chatledger.unpack.py:_apply_canonical_into_stub"
+        },
+        {
+          "annotated_parameters": ["message"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 313,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 309,
+          "parameters": ["message"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_apply_canonical_into_stub._record_issue",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "message"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "6277be4b8735b76b460680f194b587261f19081470c758320fa2055aca610c7b",
+          "symbol": "context_chatledger.unpack.py:_apply_canonical_into_stub._record_issue"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 406,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "class",
+          "lineno": 403,
+          "parameters": [],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": null,
+          "qualname": "UnpackIssue",
+          "return_annotated": false,
+          "signature": null,
+          "source_hash": "6eeef84e90986be9eb3933d2a69895bf5db9b1806d38a73bcff9a1a0935927e5",
+          "symbol": "context_chatledger.unpack.py:UnpackIssue"
+        },
+        {
+          "annotated_parameters": ["issues", "path", "message"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 411,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 409,
+          "parameters": ["issues", "path", "message"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_record_warning",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='UnpackIssue', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "issues"
+              },
+              {
+                "annotation": "BinOp(left=Name(id='str', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "path"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "message"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "e96a7b3e0daa49bbf545f6a798d1edcebfcb11c0389228ae999151994da45793",
+          "symbol": "context_chatledger.unpack.py:_record_warning"
+        },
+        {
+          "annotated_parameters": ["issues"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 420,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 414,
+          "parameters": ["issues"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_raise_if_warning_failure",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='UnpackIssue', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "issues"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "5219ac242f6c24b2ee0ed5cbc85bc592d527b9892ef8431eceee42bdaac7cbd0",
+          "symbol": "context_chatledger.unpack.py:_raise_if_warning_failure"
+        },
+        {
+          "annotated_parameters": ["enabled", "message"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 425,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 423,
+          "parameters": ["enabled", "message"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_progress",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "enabled"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "message"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "399b6a99a995783452e48d84a087f43bf53ff82b10c175ef9c4f64c2fbe83722",
+          "symbol": "context_chatledger.unpack.py:_progress"
+        },
+        {
+          "annotated_parameters": ["manifest"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 435,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 428,
+          "parameters": ["manifest"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "manifest_sha256",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='Any', ctx=Load())], ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "manifest"
+              }
+            ],
+            "return_annotation": "Name(id='str', ctx=Load())"
+          },
+          "source_hash": "792ef0459a04cccd0e01e7874a8a1b0f0cdf24e8321871325ec634949afe8ae9",
+          "symbol": "context_chatledger.unpack.py:manifest_sha256"
+        },
+        {
+          "annotated_parameters": ["machine_header", "manifest"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 457,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 438,
+          "parameters": ["machine_header", "manifest"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_verify_machine_header",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "BinOp(left=Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='Any', ctx=Load())], ctx=Load()), ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "machine_header"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='Any', ctx=Load())], ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "manifest"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "6e33595d7e0194e1d4ca019ec7122c283d026867b593b94b8e048d3b74808082",
+          "symbol": "context_chatledger.unpack.py:_verify_machine_header"
+        },
+        {
+          "annotated_parameters": ["root", "rel", "text"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 466,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 460,
+          "parameters": ["root", "rel", "text"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_write_text_file",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "root"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "rel"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "text"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "660c051e20a5b9533167b20ebfbe92b643ad5f41280495ed29e4572d6371293b",
+          "symbol": "context_chatledger.unpack.py:_write_text_file"
+        },
+        {
+          "annotated_parameters": [
+            "markdown_text",
+            "out_dir",
+            "strict",
+            "check_machine_header",
+            "issues"
+          ],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 535,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 469,
+          "parameters": [
+            "markdown_text",
+            "out_dir",
+            "strict",
+            "check_machine_header",
+            "issues"
+          ],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_unpack_single_markdown",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "markdown_text"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "out_dir"
+              },
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": null,
+                "kind": "keyword_only",
+                "name": "strict"
+              },
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": null,
+                "kind": "keyword_only",
+                "name": "check_machine_header"
+              },
+              {
+                "annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='UnpackIssue', ctx=Load()), ctx=Load())",
+                "default": null,
+                "kind": "keyword_only",
+                "name": "issues"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "9dd5fc28d54cc18d1d21f538b664505433773610ea0229d30747809bb5db6089",
+          "symbol": "context_chatledger.unpack.py:_unpack_single_markdown"
+        },
+        {
+          "annotated_parameters": [
+            "markdown_text",
+            "out_dir",
+            "strict",
+            "check_machine_header",
+            "fail_on_warning",
+            "progress"
+          ],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 578,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 538,
+          "parameters": [
+            "markdown_text",
+            "out_dir",
+            "strict",
+            "check_machine_header",
+            "fail_on_warning",
+            "progress"
+          ],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "unpack_to_dir",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "markdown_text"
+              },
+              {
+                "annotation": "Name(id='Path', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "out_dir"
+              },
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": "Constant(value=False)",
+                "kind": "keyword_only",
+                "name": "strict"
+              },
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": "Constant(value=False)",
+                "kind": "keyword_only",
+                "name": "check_machine_header"
+              },
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": "Constant(value=False)",
+                "kind": "keyword_only",
+                "name": "fail_on_warning"
+              },
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": "Constant(value=False)",
+                "kind": "keyword_only",
+                "name": "progress"
+              }
+            ],
+            "return_annotation": "Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='UnpackIssue', ctx=Load()), ctx=Load())"
+          },
+          "source_hash": "00dd367eab5de2143b519584fcdebf76058f5f186cb38628052654df4802b22e",
+          "symbol": "context_chatledger.unpack.py:unpack_to_dir"
+        },
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 582,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 581,
+          "parameters": [],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_default_pack_path",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [],
+            "return_annotation": "Name(id='Path', ctx=Load())"
+          },
+          "source_hash": "cf8f6ec42bc39ab14b450cef0c0b54373fa978a3035d7dbd29756eda887797b4",
+          "symbol": "context_chatledger.unpack.py:_default_pack_path"
+        },
+        {
+          "annotated_parameters": ["argv"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 650,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 585,
+          "parameters": ["argv"],
+          "path": "context_chatledger.unpack.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "main",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "BinOp(left=Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "positional_or_keyword",
+                "name": "argv"
+              }
+            ],
+            "return_annotation": "Constant(value=None)"
+          },
+          "source_hash": "50c08c2876be6456a26f1a30130f695bf7faa4061b9d37450b79cf107265678c",
+          "symbol": "context_chatledger.unpack.py:main"
+        }
+      ]
+    },
+    "fc80ab947ec89f0742452620fa5b89eb3cd06084d06545e12381d6c6b5c91073": {
+      "content_hash": "2422f0ab2549d9074cb52fe8c50317d79638a65e362ac3775c50d415e86a6d29",
+      "path": "chatledger/cli.py",
+      "payload_hash": "0127f76469b68b75e04608444eda7df021155d76f634b538969c7de3c39f1f4a",
+      "surface": null,
+      "symbols": [
+        {
+          "annotated_parameters": [],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 89,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 15,
+          "parameters": [],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "build_parser",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [],
+            "return_annotation": "Attribute(value=Name(id='argparse', ctx=Load()), attr='ArgumentParser', ctx=Load())"
+          },
+          "source_hash": "7bb29bbe643d0842bf38b3ca86738eebca6c67a514f0bbc3ce2279010245e6e7",
+          "symbol": "chatledger/cli.py:build_parser"
+        },
+        {
+          "annotated_parameters": ["argv"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 128,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": true,
+          "kind": "function",
+          "lineno": 92,
+          "parameters": ["argv"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "main",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "BinOp(left=Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": "Constant(value=None)",
+                "kind": "positional_or_keyword",
+                "name": "argv"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "7a78864e27a713feb2e888dfda5e42e7f87b08af1ca3bf50d446a19f28e4aed9",
+          "symbol": "chatledger/cli.py:main"
+        },
+        {
+          "annotated_parameters": ["args"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 137,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 131,
+          "parameters": ["args"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_init",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Attribute(value=Name(id='argparse', ctx=Load()), attr='Namespace', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "args"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "06a7c0628b3a35e98efbdce5b99e4b430d7378830dce5408559c6441b51216a6",
+          "symbol": "chatledger/cli.py:_cmd_init"
+        },
+        {
+          "annotated_parameters": ["store", "sort", "reverse"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 146,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 140,
+          "parameters": ["store", "sort", "reverse"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_list",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "store"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "sort"
+              },
+              {
+                "annotation": "Name(id='bool', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "reverse"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "891491e6ab2f96824ff1c9d15a89374c238f2b8f7441aca394e91c63f746dc48",
+          "symbol": "chatledger/cli.py:_cmd_list"
+        },
+        {
+          "annotated_parameters": ["store", "tail"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 153,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 149,
+          "parameters": ["store", "tail"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": [],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_view",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "store"
+              },
+              {
+                "annotation": "BinOp(left=Name(id='int', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "tail"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "d9a52ac8b1c6190926e40b18aec0fc976a9d2ec1afb72d0495c4d40b7fa2c5db",
+          "symbol": "chatledger/cli.py:_cmd_view"
+        },
+        {
+          "annotated_parameters": ["store", "find"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 159,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 156,
+          "parameters": ["store", "find"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_chats",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "store"
+              },
+              {
+                "annotation": "BinOp(left=Name(id='str', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "find"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "3e74908e88d0c5ab17f669c4c3356c56f2d78c8b30b31de1a52533529c8895ac",
+          "symbol": "chatledger/cli.py:_cmd_chats"
+        },
+        {
+          "annotated_parameters": ["store"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 183,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 162,
+          "parameters": ["store"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_doctor",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "store"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "39a1e7a96f5354983c8349828b23e6279b06141c6ac9dd756e9010f4ee63550a",
+          "symbol": "chatledger/cli.py:_cmd_doctor"
+        },
+        {
+          "annotated_parameters": ["store", "chat_id", "tail"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 211,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 186,
+          "parameters": ["store", "chat_id", "tail"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_show",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "store"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              },
+              {
+                "annotation": "BinOp(left=Name(id='int', ctx=Load()), op=BitOr(), right=Constant(value=None))",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "tail"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "397e0d309cd81a665e3b0ffe851dc697cbad3ef1bb0bd45294b2a935550e12ea",
+          "symbol": "chatledger/cli.py:_cmd_show"
+        },
+        {
+          "annotated_parameters": ["store", "chat_id"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 220,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 214,
+          "parameters": ["store", "chat_id"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_artifacts",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "store"
+              },
+              {
+                "annotation": "Name(id='str', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "chat_id"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "3d49aace0ad25617f45e716a1adf8e29bde7b08a49f34108d082cc72157cd54f",
+          "symbol": "chatledger/cli.py:_cmd_artifacts"
+        },
+        {
+          "annotated_parameters": ["store", "args"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 229,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 223,
+          "parameters": ["store", "args"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_artifact",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "store"
+              },
+              {
+                "annotation": "Attribute(value=Name(id='argparse', ctx=Load()), attr='Namespace', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "args"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "02254874cd15cae2ff59246724e252b7e92bbe726e5802970617964764a42136",
+          "symbol": "chatledger/cli.py:_cmd_artifact"
+        },
+        {
+          "annotated_parameters": ["store", "args"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 239,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 232,
+          "parameters": ["store", "args"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_export",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "store"
+              },
+              {
+                "annotation": "Attribute(value=Name(id='argparse', ctx=Load()), attr='Namespace', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "args"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "de61c27e770a6a0fc45dfb1f05435a4a24e32dc2c665690b56f4ba78bc749c6b",
+          "symbol": "chatledger/cli.py:_cmd_export"
+        },
+        {
+          "annotated_parameters": ["store", "args"],
+          "clauses": [],
+          "docstring_present": false,
+          "effects": [],
+          "end_lineno": 262,
+          "has_behavior_contract": false,
+          "has_contract": false,
+          "has_declaration": false,
+          "has_effect_declaration": false,
+          "is_public": false,
+          "kind": "function",
+          "lineno": 242,
+          "parameters": ["store", "args"],
+          "path": "chatledger/cli.py",
+          "purity_facts": {
+            "known_effectful_calls": ["print"],
+            "mutates_self": false,
+            "writes_global": false
+          },
+          "qualname": "_cmd_turn",
+          "return_annotated": true,
+          "signature": {
+            "decorators": [],
+            "kind": "function",
+            "parameters": [
+              {
+                "annotation": "Name(id='ChatStore', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "store"
+              },
+              {
+                "annotation": "Attribute(value=Name(id='argparse', ctx=Load()), attr='Namespace', ctx=Load())",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "args"
+              }
+            ],
+            "return_annotation": "Name(id='int', ctx=Load())"
+          },
+          "source_hash": "803a6e8c0cb60889e9ea82bab3ec9dc20160ff55961b07513a6a4401b0d141b2",
+          "symbol": "chatledger/cli.py:_cmd_turn"
+        }
+      ]
+    }
+  },
+  "parser_schema_version": 1,
+  "schema_version": 1
+}

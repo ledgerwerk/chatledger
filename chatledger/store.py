@@ -4,6 +4,7 @@ import re
 import shutil
 from collections.abc import Callable
 from dataclasses import dataclass
+from dataclasses import field as dataclass_field
 from datetime import datetime, timezone
 from functools import wraps
 from pathlib import Path, PurePosixPath, PureWindowsPath
@@ -51,6 +52,27 @@ class Message:
     created_at: str
     body: str
     metadata: dict[str, object]
+
+
+@dataclass(slots=True)
+class _IntegrityScan:
+    diagnostics: list[str] = dataclass_field(default_factory=list)
+    chat_ids: set[str] = dataclass_field(default_factory=set)
+    turns: dict[str, tuple[str, dict[str, object], Path]] = dataclass_field(
+        default_factory=dict
+    )
+    message_references: dict[str, list[tuple[str, str, str, Path]]] = dataclass_field(
+        default_factory=dict
+    )
+    messages: dict[str, tuple[str, str, str, Path]] = dataclass_field(
+        default_factory=dict
+    )
+    artifact_references: dict[str, list[tuple[str, str, Path]]] = dataclass_field(
+        default_factory=dict
+    )
+    artifacts: dict[str, tuple[dict[str, object], Path]] = dataclass_field(
+        default_factory=dict
+    )
 
 
 class ChatStore:
@@ -563,222 +585,267 @@ class ChatStore:
         return sorted(rows, key=lambda row: (str(row["created_at"]), str(row["id"])))
 
     def integrity_diagnostics(self) -> list[str]:
-        diagnostics: list[str] = []
-        chat_ids: set[str] = set()
-        turns: dict[str, tuple[str, dict[str, object], Path]] = {}
-        message_references: dict[str, list[tuple[str, str, str, Path]]] = {}
-        messages: dict[str, tuple[str, str, str, Path]] = {}
-        artifact_references: dict[str, list[tuple[str, str, Path]]] = {}
-        artifacts: dict[str, tuple[dict[str, object], Path]] = {}
+        """Return integrity findings without mutating managed data.
 
+        post: __return__ == sorted(set(__return__))
+        """
+        scan = _IntegrityScan()
+        self._scan_chat_tree(scan)
+        self._report_missing_messages(scan)
+        self._scan_artifact_tree(scan)
+        self._report_missing_artifact_references(scan)
+        self._report_artifact_turn_links(scan)
+        return sorted(set(scan.diagnostics))
+
+    def _scan_chat_tree(self, scan: _IntegrityScan) -> None:
         try:
             self._managed_path(self.chats_root)
             chat_directories = sorted(self.chats_root.iterdir())
         except (OSError, ValueError) as exc:
-            diagnostics.append(f"{self.chats_root}: cannot inspect chats: {exc}")
-            chat_directories = []
+            scan.diagnostics.append(f"{self.chats_root}: cannot inspect chats: {exc}")
+            return
 
         for directory in chat_directories:
-            try:
-                self._managed_path(directory)
-            except ValueError as exc:
-                diagnostics.append(f"{directory}: {exc}")
-                continue
-            if not directory.is_dir():
-                continue
-            chat_path = directory / "chat.json"
-            try:
-                self._managed_path(chat_path)
-                if not chat_path.is_file():
-                    diagnostics.append(
-                        f"{directory}: orphan chat directory (chat.json is missing)"
-                    )
-                    continue
-                chat = load_json_object(chat_path)
-                chat_id = self._validate_id(chat.get("id"), "chat")
-                if chat_id != directory.name:
-                    raise ValueError("record ID does not match its directory")
-                chat_ids.add(chat_id)
-            except (OSError, ValueError, KeyError, TypeError) as exc:
-                diagnostics.append(f"{chat_path}: malformed chat record: {exc}")
-                continue
+            self._scan_chat_directory(directory, scan)
 
-            turns_root = directory / "turns"
-            try:
-                self._managed_path(turns_root)
-                if not turns_root.exists():
-                    diagnostics.append(f"{turns_root}: missing turns directory")
-                    turn_paths: list[Path] = []
-                elif not turns_root.is_dir():
-                    diagnostics.append(f"{turns_root}: turns path is not a directory")
-                    turn_paths = []
-                else:
-                    turn_paths = sorted(turns_root.iterdir())
-            except (OSError, ValueError) as exc:
-                diagnostics.append(f"{turns_root}: cannot inspect turns: {exc}")
+    def _scan_chat_directory(self, directory: Path, scan: _IntegrityScan) -> None:
+        try:
+            self._managed_path(directory)
+        except ValueError as exc:
+            scan.diagnostics.append(f"{directory}: {exc}")
+            return
+        if not directory.is_dir():
+            return
+
+        chat_path = directory / "chat.json"
+        try:
+            self._managed_path(chat_path)
+            if not chat_path.is_file():
+                scan.diagnostics.append(
+                    f"{directory}: orphan chat directory (chat.json is missing)"
+                )
+                return
+            chat = load_json_object(chat_path)
+            chat_id = self._validate_id(chat.get("id"), "chat")
+            if chat_id != directory.name:
+                raise ValueError("record ID does not match its directory")
+            scan.chat_ids.add(chat_id)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            scan.diagnostics.append(f"{chat_path}: malformed chat record: {exc}")
+            return
+
+        self._scan_turns(directory, chat_id, scan)
+        self._scan_messages(directory, chat_id, scan)
+
+    def _scan_turns(self, directory: Path, chat_id: str, scan: _IntegrityScan) -> None:
+        turns_root = directory / "turns"
+        try:
+            self._managed_path(turns_root)
+            if not turns_root.exists():
+                scan.diagnostics.append(f"{turns_root}: missing turns directory")
+                turn_paths: list[Path] = []
+            elif not turns_root.is_dir():
+                scan.diagnostics.append(f"{turns_root}: turns path is not a directory")
                 turn_paths = []
+            else:
+                turn_paths = sorted(turns_root.iterdir())
+        except (OSError, ValueError) as exc:
+            scan.diagnostics.append(f"{turns_root}: cannot inspect turns: {exc}")
+            turn_paths = []
 
-            for turn_path in turn_paths:
-                try:
-                    self._managed_path(turn_path)
-                    if turn_path.suffix != ".json" or not turn_path.is_file():
-                        continue
-                    turn_id = self._validate_id(turn_path.stem, "turn")
-                    turn = load_json_object(turn_path)
-                    if self._validate_id(turn.get("id"), "turn") != turn_id:
-                        raise ValueError("record ID does not match its filename")
-                    if self._validate_id(turn.get("chat"), "chat") != chat_id:
-                        raise ValueError("record belongs to a different chat")
-                    if turn_id in turns:
-                        diagnostics.append(
-                            f"{turn_path}: duplicate global turn ID {turn_id}"
-                        )
-                    turns[turn_id] = (chat_id, turn, turn_path)
-                    status = turn.get("status")
-                    if status not in {"running", "completed", "failed"}:
-                        diagnostics.append(
-                            f"{turn_path}: invalid turn status {status!r}"
-                        )
-                    for field, role in (
-                        ("user_message", "user"),
-                        ("assistant_message", "assistant"),
-                    ):
-                        raw_message_id = turn.get(field)
-                        if raw_message_id is None:
-                            if field == "user_message" or (
-                                field == "assistant_message" and status == "completed"
-                            ):
-                                diagnostics.append(
-                                    f"{turn_path}: missing {field} reference"
-                                )
-                            continue
-                        message_id = self._validate_id(raw_message_id, "msg")
-                        message_references.setdefault(message_id, []).append(
-                            (chat_id, turn_id, role, turn_path)
-                        )
-                    raw_artifacts = turn.get("artifacts", [])
-                    if not isinstance(raw_artifacts, list):
-                        diagnostics.append(
-                            f"{turn_path}: artifacts field is not a list"
-                        )
-                    else:
-                        for raw_artifact_id in raw_artifacts:
-                            artifact_id = self._validate_id(raw_artifact_id, "artifact")
-                            artifact_references.setdefault(artifact_id, []).append(
-                                (chat_id, turn_id, turn_path)
-                            )
-                except (OSError, ValueError, KeyError, TypeError) as exc:
-                    diagnostics.append(f"{turn_path}: malformed turn record: {exc}")
+        for turn_path in turn_paths:
+            self._scan_turn(turn_path, chat_id, scan)
 
-            messages_root = directory / "messages"
-            try:
-                self._managed_path(messages_root)
-                if messages_root.exists() and not messages_root.is_dir():
-                    diagnostics.append(
-                        f"{messages_root}: messages path is not a directory"
+    def _scan_turn(self, turn_path: Path, chat_id: str, scan: _IntegrityScan) -> None:
+        try:
+            self._managed_path(turn_path)
+            if turn_path.suffix != ".json" or not turn_path.is_file():
+                return
+            turn_id = self._validate_id(turn_path.stem, "turn")
+            turn = load_json_object(turn_path)
+            if self._validate_id(turn.get("id"), "turn") != turn_id:
+                raise ValueError("record ID does not match its filename")
+            if self._validate_id(turn.get("chat"), "chat") != chat_id:
+                raise ValueError("record belongs to a different chat")
+            if turn_id in scan.turns:
+                scan.diagnostics.append(
+                    f"{turn_path}: duplicate global turn ID {turn_id}"
+                )
+            scan.turns[turn_id] = (chat_id, turn, turn_path)
+            status = turn.get("status")
+            if status not in {"running", "completed", "failed"}:
+                scan.diagnostics.append(f"{turn_path}: invalid turn status {status!r}")
+            self._collect_turn_message_references(
+                turn, turn_id, chat_id, turn_path, scan
+            )
+            self._collect_turn_artifact_references(
+                turn, turn_id, chat_id, turn_path, scan
+            )
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            scan.diagnostics.append(f"{turn_path}: malformed turn record: {exc}")
+
+    def _collect_turn_message_references(
+        self,
+        turn: dict[str, object],
+        turn_id: str,
+        chat_id: str,
+        turn_path: Path,
+        scan: _IntegrityScan,
+    ) -> None:
+        status = turn.get("status")
+        for field_name, role in (
+            ("user_message", "user"),
+            ("assistant_message", "assistant"),
+        ):
+            raw_message_id = turn.get(field_name)
+            if raw_message_id is None:
+                if field_name == "user_message" or (
+                    field_name == "assistant_message" and status == "completed"
+                ):
+                    scan.diagnostics.append(
+                        f"{turn_path}: missing {field_name} reference"
                     )
-                    message_paths: list[Path] = []
-                elif messages_root.exists():
-                    message_paths = sorted(messages_root.iterdir())
-                else:
-                    message_paths = []
-            except (OSError, ValueError) as exc:
-                diagnostics.append(f"{messages_root}: cannot inspect messages: {exc}")
+                continue
+            message_id = self._validate_id(raw_message_id, "msg")
+            scan.message_references.setdefault(message_id, []).append(
+                (chat_id, turn_id, role, turn_path)
+            )
+
+    def _collect_turn_artifact_references(
+        self,
+        turn: dict[str, object],
+        turn_id: str,
+        chat_id: str,
+        turn_path: Path,
+        scan: _IntegrityScan,
+    ) -> None:
+        raw_artifacts = turn.get("artifacts", [])
+        if not isinstance(raw_artifacts, list):
+            scan.diagnostics.append(f"{turn_path}: artifacts field is not a list")
+            return
+        for raw_artifact_id in raw_artifacts:
+            artifact_id = self._validate_id(raw_artifact_id, "artifact")
+            scan.artifact_references.setdefault(artifact_id, []).append(
+                (chat_id, turn_id, turn_path)
+            )
+
+    def _scan_messages(
+        self, directory: Path, chat_id: str, scan: _IntegrityScan
+    ) -> None:
+        messages_root = directory / "messages"
+        try:
+            self._managed_path(messages_root)
+            if messages_root.exists() and not messages_root.is_dir():
+                scan.diagnostics.append(
+                    f"{messages_root}: messages path is not a directory"
+                )
+                message_paths: list[Path] = []
+            elif messages_root.exists():
+                message_paths = sorted(messages_root.iterdir())
+            else:
                 message_paths = []
+        except (OSError, ValueError) as exc:
+            scan.diagnostics.append(f"{messages_root}: cannot inspect messages: {exc}")
+            message_paths = []
 
-            for message_path in message_paths:
-                try:
-                    self._managed_path(message_path)
-                    if message_path.suffix != ".md" or not message_path.is_file():
-                        continue
-                    message_id = self._validate_id(message_path.stem, "msg")
-                    metadata, _ = read_front_matter_document(message_path)
-                    if self._validate_id(metadata.get("id"), "msg") != message_id:
-                        raise ValueError("record ID does not match its filename")
-                    owner = self._validate_id(metadata.get("chat"), "chat")
-                    turn_id = self._validate_id(metadata.get("turn"), "turn")
-                    role = str(metadata["role"])
-                    if owner != chat_id:
-                        raise ValueError("message belongs to a different chat")
-                    if message_id in messages:
-                        diagnostics.append(
-                            f"{message_path}: duplicate message ID {message_id}"
-                        )
-                    messages[message_id] = (owner, turn_id, role, message_path)
-                    references = message_references.get(message_id, [])
-                    if not references:
-                        diagnostics.append(
-                            f"{message_path}: orphan message (not referenced by a turn)"
-                        )
-                    elif len(references) != 1 or references[0][:3] != (
-                        owner,
-                        turn_id,
-                        role,
-                    ):
-                        diagnostics.append(
-                            f"{message_path}: message and turn references disagree"
-                        )
-                except (OSError, ValueError, KeyError, TypeError) as exc:
-                    diagnostics.append(
-                        f"{message_path}: malformed message record: {exc}"
-                    )
+        for message_path in message_paths:
+            self._scan_message(message_path, chat_id, scan)
 
-        for message_id, references in message_references.items():
-            if message_id not in messages:
+    def _scan_message(
+        self, message_path: Path, chat_id: str, scan: _IntegrityScan
+    ) -> None:
+        try:
+            self._managed_path(message_path)
+            if message_path.suffix != ".md" or not message_path.is_file():
+                return
+            message_id = self._validate_id(message_path.stem, "msg")
+            metadata, _ = read_front_matter_document(message_path)
+            if self._validate_id(metadata.get("id"), "msg") != message_id:
+                raise ValueError("record ID does not match its filename")
+            owner = self._validate_id(metadata.get("chat"), "chat")
+            turn_id = self._validate_id(metadata.get("turn"), "turn")
+            role = str(metadata["role"])
+            if owner != chat_id:
+                raise ValueError("message belongs to a different chat")
+            if message_id in scan.messages:
+                scan.diagnostics.append(
+                    f"{message_path}: duplicate message ID {message_id}"
+                )
+            scan.messages[message_id] = (owner, turn_id, role, message_path)
+            references = scan.message_references.get(message_id, [])
+            if not references:
+                scan.diagnostics.append(
+                    f"{message_path}: orphan message (not referenced by a turn)"
+                )
+            elif len(references) != 1 or references[0][:3] != (owner, turn_id, role):
+                scan.diagnostics.append(
+                    f"{message_path}: message and turn references disagree"
+                )
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            scan.diagnostics.append(f"{message_path}: malformed message record: {exc}")
+
+    def _report_missing_messages(self, scan: _IntegrityScan) -> None:
+        for message_id, references in scan.message_references.items():
+            if message_id not in scan.messages:
                 for chat_id, turn_id, role, turn_path in references:
                     expected = self.chat_root(chat_id) / "messages" / f"{message_id}.md"
-                    diagnostics.append(
+                    scan.diagnostics.append(
                         f"{turn_path}: missing {role} message for turn "
                         f"{turn_id}: {expected}"
                     )
 
+    def _scan_artifact_tree(self, scan: _IntegrityScan) -> None:
         try:
             self._managed_path(self.artifacts_root)
             artifact_directories = sorted(self.artifacts_root.iterdir())
         except (OSError, ValueError) as exc:
-            diagnostics.append(
+            scan.diagnostics.append(
                 f"{self.artifacts_root}: cannot inspect artifacts: {exc}"
             )
-            artifact_directories = []
+            return
 
         for directory in artifact_directories:
-            try:
-                self._managed_path(directory)
-            except ValueError as exc:
-                diagnostics.append(f"{directory}: {exc}")
-                continue
-            if not directory.is_dir():
-                continue
-            record_path = directory / "artifact.json"
-            try:
-                self._managed_path(record_path)
-                if not record_path.is_file():
-                    diagnostics.append(
-                        f"{directory}: orphan artifact directory "
-                        "(artifact.json is missing)"
-                    )
-                    continue
-                artifact = load_json_object(record_path)
-                artifact_id = self._validate_id(artifact.get("id"), "artifact")
-                if artifact_id != directory.name:
-                    raise ValueError("record ID does not match its directory")
-                owner = self._validate_id(artifact.get("chat"), "chat")
-                if owner not in chat_ids:
-                    diagnostics.append(
-                        f"{record_path}: artifact references missing chat {owner}"
-                    )
-                payload_path = self._artifact_payload_path(artifact)
-                if not payload_path.is_file():
-                    diagnostics.append(f"{payload_path}: artifact payload is missing")
-                artifacts[artifact_id] = (artifact, record_path)
-            except (OSError, ValueError, KeyError, TypeError) as exc:
-                diagnostics.append(f"{record_path}: malformed artifact record: {exc}")
+            self._scan_artifact_directory(directory, scan)
 
-        for artifact_id, artifact_links in artifact_references.items():
-            artifact_entry = artifacts.get(artifact_id)
+    def _scan_artifact_directory(self, directory: Path, scan: _IntegrityScan) -> None:
+        try:
+            self._managed_path(directory)
+        except ValueError as exc:
+            scan.diagnostics.append(f"{directory}: {exc}")
+            return
+        if not directory.is_dir():
+            return
+
+        record_path = directory / "artifact.json"
+        try:
+            self._managed_path(record_path)
+            if not record_path.is_file():
+                scan.diagnostics.append(
+                    f"{directory}: orphan artifact directory (artifact.json is missing)"
+                )
+                return
+            artifact = load_json_object(record_path)
+            artifact_id = self._validate_id(artifact.get("id"), "artifact")
+            if artifact_id != directory.name:
+                raise ValueError("record ID does not match its directory")
+            owner = self._validate_id(artifact.get("chat"), "chat")
+            if owner not in scan.chat_ids:
+                scan.diagnostics.append(
+                    f"{record_path}: artifact references missing chat {owner}"
+                )
+            payload_path = self._artifact_payload_path(artifact)
+            if not payload_path.is_file():
+                scan.diagnostics.append(f"{payload_path}: artifact payload is missing")
+            scan.artifacts[artifact_id] = (artifact, record_path)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            scan.diagnostics.append(f"{record_path}: malformed artifact record: {exc}")
+
+    def _report_missing_artifact_references(self, scan: _IntegrityScan) -> None:
+        for artifact_id, artifact_links in scan.artifact_references.items():
+            artifact_entry = scan.artifacts.get(artifact_id)
             if artifact_entry is None:
                 for _chat_id, turn_id, turn_path in artifact_links:
-                    diagnostics.append(
+                    scan.diagnostics.append(
                         f"{turn_path}: turn {turn_id} references missing "
                         f"artifact {artifact_id}"
                     )
@@ -786,23 +853,24 @@ class ChatStore:
             artifact, record_path = artifact_entry
             for chat_id, turn_id, turn_path in artifact_links:
                 if artifact.get("chat") != chat_id or artifact.get("turn") != turn_id:
-                    diagnostics.append(
+                    scan.diagnostics.append(
                         f"{record_path}: artifact and turn link diverge "
                         f"from {turn_path}"
                     )
 
-        for artifact_id, (artifact, record_path) in artifacts.items():
+    def _report_artifact_turn_links(self, scan: _IntegrityScan) -> None:
+        for artifact_id, (artifact, record_path) in scan.artifacts.items():
             raw_turn_id = artifact.get("turn")
             if raw_turn_id is None:
                 continue
             try:
                 turn_id = self._validate_id(raw_turn_id, "turn")
             except ValueError as exc:
-                diagnostics.append(f"{record_path}: invalid linked turn: {exc}")
+                scan.diagnostics.append(f"{record_path}: invalid linked turn: {exc}")
                 continue
-            turn_entry = turns.get(turn_id)
+            turn_entry = scan.turns.get(turn_id)
             if turn_entry is None:
-                diagnostics.append(
+                scan.diagnostics.append(
                     f"{record_path}: artifact references missing turn {turn_id}"
                 )
                 continue
@@ -813,11 +881,9 @@ class ChatStore:
                 or not isinstance(turn_artifacts, list)
                 or artifact_id not in turn_artifacts
             ):
-                diagnostics.append(
+                scan.diagnostics.append(
                     f"{record_path}: artifact and turn link diverge from {turn_path}"
                 )
-
-        return sorted(set(diagnostics))
 
     @_project_locked
     def add_artifact(
